@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+/* Colours and fonts from the approved mockups. */
+:root {
+  --kd-display: var(--font-latin-serif), Georgia, serif;
+  --kd-body: var(--font-latin-sans), "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Arabic uses its own typefaces; Inter stays as the fallback for numbers and Latin words. */
+[dir="rtl"] {
+  --kd-display: var(--font-arabic-serif), serif;
+  --kd-body: var(--font-arabic-sans), var(--font-latin-sans), sans-serif;
+}
+
+@theme inline {
+  --color-ink: #090b10;
+  --color-panel: #0e1016;
+  --color-panel-raised: #11141b;
+  --color-stone: #ece6da;
+  --color-stone-ink: #15171c;
+  --color-stone-muted: #5a554c;
+  --color-gold: #d2bd8f;
+  --color-gold-light: #ebddb8;
+  --color-gold-dark: #6b5427;
+  --color-text: #f3efe7;
+  --color-muted: #a39e94;
+  --color-available: #93d4b8;
+  --color-reserved: #d99a3d;
+  --color-sold: #5c5f66;
+
+  --font-serif: var(--kd-display);
+  --font-sans: var(--kd-body);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+  }
+
+  body {
+    background: var(--color-ink);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-weight: 300;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Small spaced-out labels. Arabic letters must stay joined, so spacing is removed there. */
+  .label {
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  [dir="rtl"] .label {
+    letter-spacing: 0;
+    font-size: 0.875rem;
+  }
+}

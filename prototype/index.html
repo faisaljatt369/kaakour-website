@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kaakour Opening</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;800&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Noto+Naskh+Arabic:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="opening" aria-label="Kaakour Development opening film">
+  <canvas id="film" aria-hidden="true"></canvas>
+  <svg id="reveal" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Kaakour Development logo reveal"></svg>
+
+  <header class="top fade-in">
+    <a class="brand" href="#" aria-label="Kaakour Development">
+      <svg viewBox="117 53 126 194" width="22" height="34" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M160.52 53.02 L160.52 93.77 L117.61 120.25 L117.61 246.16 L125.74 246.16 L125.74 124.72 L160.52 103.28 L160.52 133.23 L139.07 146.57 L139.07 246.16 L190.94 186.13 L242.4 246.16 L242.4 233.98 L195.99 180.13 L242.4 126.66 L242.4 113.69 L210.98 151.18 L210.98 84.12 Z M147.06 150.85 L160.17 142.75 L160.17 208.2 L147.06 224.15 Z M168.47 138.13 L181.55 129.74 L181.55 183.33 L168.47 200.03 Z M168.47 67.32 L168.47 128.36 L189.44 115.29 L189.44 174.66 L203.37 160.05 L203.37 88.69 Z M180 216.4 L189.34 216.4 L189.34 225.07 L180 225.07 Z M192.68 216.4 L202.02 216.4 L202.02 225.07 L192.68 225.07 Z M180 229.08 L189.34 229.08 L189.34 237.75 L180 237.75 Z M192.68 229.08 L202.02 229.08 L202.02 237.75 L192.68 237.75 Z"></path></svg>
+      <span><b>Kaakour</b><small>DEVELOPMENT</small></span>
+    </a>
+    <div class="actions">
+      <button type="button" class="pill" id="lang">العربية</button>
+      <a class="pill solid" id="visit" href="#after">Book a visit</a>
+    </div>
+  </header>
+
+  <p id="standin" class="fade-in">Stand-in film. Kostya's final film replaces it.</p>
+
+  <div id="panel" aria-live="polite">
+    <span id="num">01 / 05</span>
+    <h1 id="title">The Vision</h1>
+    <p id="text">Every development begins as a single line.</p>
+    <button type="button" class="pill solid" id="explore" hidden>Explore our developments</button>
+  </div>
+
+  <ol id="ticks" class="fade-in" aria-label="Stages">
+    <li><span>The Vision</span></li>
+    <li><span>The Foundation</span></li>
+    <li><span>The Structure</span></li>
+    <li><span>The Details</span></li>
+    <li><span>The Landmark</span></li>
+  </ol>
+
+  <div id="hint-wrap" hidden><span id="hint">Scroll to begin</span><i aria-hidden="true"></i></div>
+  <button type="button" class="pill" id="skip">Skip intro</button>
+  <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+</section>
+
+<main id="after" lang="en" dir="ltr">
+  <section class="wrap since">
+    <div>
+      <p class="eyebrow">Since 1999</p>
+      <div class="big">25<em>+</em></div>
+    </div>
+    <p class="lead">Years of Kaakour Construction behind every Kaakour development, <em>starting with OROS.</em></p>
+  </section>
+  <section class="flagship" aria-labelledby="oros">
+    <img src="img/oros-sea-sunset.jpg" alt="OROS above the sea at sunset, Baassir">
+    <div class="cap wrap">
+      <h2 id="oros">OROS</h2>
+      <div class="meta"><span class="chip">Under construction</span><span style="letter-spacing: .24em; text-transform: uppercase; font-size: 14px">Baassir · Chouf</span></div>
+    </div>
+  </section>
+  <footer class="wrap foot"><span>© Kaakour Development · 03 267 741 · 03 267 749</span><span>Prototype of the homepage opening</span></footer>
+</main>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

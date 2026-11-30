@@ -1,0 +1,56 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "logo-reveal-example",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4173",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/private/tmp/claude-501/-Users-macbook162019-Developer-kaakour-website/72972ec7-2e90-4e5b-907a-6eb89e0079f1/scratchpad/logo-reveal"
+      ],
+      "port": 4173
+    },
+    {
+      "name": "logo-handoff-render",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4174",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/Users/macbook162019/Developer/kaakour-website/handoff/source"
+      ],
+      "port": 4174
+    },
+    {
+      "name": "opening-prototype",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4175",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/Users/macbook162019/Developer/kaakour-website/prototype"
+      ],
+      "port": 4175
+    },
+    {
+      "name": "site",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "port": 3000
+    }
+  ]
+}
