@@ -28,7 +28,7 @@ export function Footage({ clip }: FootageProps) {
     const video = videoRef.current;
     if (!video || !visible) return;
 
-    video.src = `/footage/${clip}-${window.innerWidth < 800 ? "small" : "large"}.mp4`;
+    video.src = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/footage/${clip}-${window.innerWidth < 800 ? "small" : "large"}.mp4`;
     // If the browser refuses to play, the picture underneath stays.
     video.play().catch(() => undefined);
     return () => {
