@@ -49,7 +49,6 @@ function stageAt(progress: number): number {
 export function ScrollFilm({ text, explore, story }: ScrollFilmProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const barRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const hintRef = useRef<HTMLParagraphElement>(null);
   const [stage, setStage] = useState(0);
   const [done, setDone] = useState(false);
@@ -145,15 +144,7 @@ export function ScrollFilm({ text, explore, story }: ScrollFilmProps) {
       if (Math.abs(target - shown) < 0.01) shown = target;
       draw(shown);
 
-      // The bars and the hint move every frame, so they are set directly instead of through React.
-      const filmProgress = shown / (count - 1);
-      barRefs.current.forEach((bar, index) => {
-        if (!bar) return;
-        const start = STAGE_STARTS[index];
-        const end = STAGE_STARTS[index + 1] ?? 1;
-        const fill = Math.min(Math.max((filmProgress - start) / (end - start), 0), 1);
-        bar.style.transform = `scaleX(${fill})`;
-      });
+      // Set directly instead of through React, as it is checked on every frame.
       if (hintRef.current) hintRef.current.style.opacity = progress > 0.02 ? "0" : "";
 
       const nextStage = stageAt(progress);
@@ -249,7 +240,7 @@ export function ScrollFilm({ text, explore, story }: ScrollFilmProps) {
         {/* The stage on screen: its number, name and line. A new key replays the rise. */}
         <div
           aria-hidden={done}
-          className={`wide absolute inset-x-0 bottom-34 transition-opacity duration-500 lg:bottom-32 motion-reduce:hidden ${done ? "opacity-0" : "opacity-100"}`}
+          className={`wide absolute inset-x-0 bottom-28 transition-opacity duration-500 lg:bottom-20 motion-reduce:hidden ${done ? "opacity-0" : "opacity-100"}`}
         >
           <div key={stage} className="film-stage max-w-xl">
             <p className="label text-gold">
@@ -268,7 +259,7 @@ export function ScrollFilm({ text, explore, story }: ScrollFilmProps) {
 
         {/* The end of the film: the headline and the way in. */}
         <div
-          className={`wide absolute inset-x-0 bottom-34 transition-[opacity,translate] duration-700 ease-[cubic-bezier(0.2,0.7,0.1,1)] lg:bottom-32 motion-reduce:translate-y-0 motion-reduce:opacity-100 ${done ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-8 opacity-0"}`}
+          className={`wide absolute inset-x-0 bottom-28 transition-[opacity,translate] duration-700 ease-[cubic-bezier(0.2,0.7,0.1,1)] lg:bottom-20 motion-reduce:translate-y-0 motion-reduce:opacity-100 ${done ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-8 opacity-0"}`}
         >
           <p className="eyebrow text-gold">{text.brand}</p>
           <h1 className="title-1 mt-5 max-w-xl">
@@ -281,24 +272,6 @@ export function ScrollFilm({ text, explore, story }: ScrollFilmProps) {
             <Link href={story.href} tabIndex={done ? undefined : -1} className="button-ghost max-sm:hidden">{story.label}</Link>
           </div>
         </div>
-
-        {/* One bar per stage along the bottom, filling as the visitor scrolls. On phones it sits above
-            the Call and Book a visit bar. */}
-        <ol className="wide absolute inset-x-0 bottom-24 grid grid-cols-5 gap-2 lg:bottom-12 lg:gap-4 motion-reduce:hidden" aria-hidden="true">
-          {text.stages.map((item, index) => (
-            <li key={item.name} className="label min-w-0">
-              <span className="block h-0.5 overflow-hidden bg-cream/20">
-                <span
-                  ref={(element) => {
-                    barRefs.current[index] = element;
-                  }}
-                  className="block h-full origin-left bg-gold [transform:scaleX(0)] rtl:origin-right"
-                />
-              </span>
-              <span className={`mt-3 block truncate transition-colors duration-300 max-sm:hidden ${index === stage && !done ? "text-gold" : "text-cream/55"}`}>{item.name}</span>
-            </li>
-          ))}
-        </ol>
 
         <p ref={hintRef} className="label absolute end-[var(--gutter)] top-28 flex items-center gap-3 text-cream/80 transition-opacity duration-500 motion-reduce:hidden" aria-hidden="true">
           {text.scroll}
