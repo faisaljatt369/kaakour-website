@@ -13,7 +13,7 @@ type GalleryProps = {
 
 function Tile({ picture, sizes, className }: { picture: Picture; sizes: string; className: string }) {
   return (
-    <figure className={`group relative overflow-hidden ${className}`}>
+    <figure className={`wipe group relative overflow-hidden ${className}`}>
       <Image src={picture.image} alt={picture.alt} fill placeholder="blur" sizes={sizes} className={`object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.2,0.7,0.1,1)] group-hover:scale-[1.03] ${picture.position ?? ""}`} />
       <figcaption className="label absolute start-4 bottom-4 bg-night/70 px-3 py-1.5 text-cream lg:start-5 lg:bottom-5">{picture.caption}</figcaption>
     </figure>

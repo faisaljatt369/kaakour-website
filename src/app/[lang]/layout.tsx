@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Amiri, Bodoni_Moda, IBM_Plex_Sans_Arabic, Inter } from "next/font/google";
 import { notFound } from "next/navigation";
 
+import { MagneticButtons } from "@/components/magnetic-buttons";
 import { MobileBar } from "@/components/mobile-bar";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -77,6 +78,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <main id="content">{children}</main>
         <SiteFooter lang={lang} dict={dict} />
         <MobileBar lang={lang} dict={dict} />
+        <MagneticButtons />
       </body>
     </html>
   );

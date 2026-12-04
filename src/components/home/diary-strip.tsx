@@ -32,7 +32,7 @@ export function DiaryStrip({ text, lang, link }: DiaryStripProps) {
       {/* A row that swipes sideways on phones, one column per photo from 64rem. */}
       <ul aria-label={text.title} className="flex snap-x snap-mandatory gap-0.5 overflow-x-auto [scrollbar-width:none] lg:grid lg:grid-flow-col lg:auto-cols-fr lg:overflow-visible">
         {photos.map(({ photo, date, caption }) => (
-          <li key={photo.src} className="relative h-100 w-[80vw] shrink-0 snap-start overflow-hidden sm:w-[46vw] lg:h-150 lg:w-auto">
+          <li key={photo.src} className="wipe relative h-100 w-[80vw] shrink-0 snap-start overflow-hidden sm:w-[46vw] lg:h-150 lg:w-auto">
             <Image src={photo} alt={caption} fill placeholder="blur" sizes="(min-width: 64rem) 34vw, 80vw" className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.2,0.7,0.1,1)] hover:scale-105" />
             <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-night/92 to-transparent px-5 pt-24 pb-5 lg:px-7 lg:pb-7">
               <p className="label text-gold">{formatDate(date)}</p>

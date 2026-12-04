@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 
 import { Arrow } from "@/components/arrow";
 import { Band } from "@/components/band";
+import { CountUp } from "@/components/count-up";
 import { DiaryStrip } from "@/components/home/diary-strip";
 import { FilmHero } from "@/components/home/film-hero";
 import { FactsStrip } from "@/components/project/facts-strip";
@@ -33,7 +35,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const book = { href: `/${lang}/contact#book`, label: dict.nav.bookVisit };
 
   return (
-    <>
+    <ViewTransition enter="page-enter" exit="page-exit">
       <FilmHero
         text={film}
         place={oros.location[lang]}
@@ -62,7 +64,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
               <div key={stat.value} className="flex flex-col-reverse gap-2 py-6 not-first:border-s not-first:border-gold/25 not-first:ps-3 lg:py-9 lg:not-first:ps-10">
                 <dt className="text-xs leading-snug text-cream/75 lg:text-sm">{stat.caption}</dt>
                 <dd className="font-serif text-[1.75rem] leading-none text-gold lg:text-[2.5rem]">
-                  <bdi dir="ltr">{stat.value}</bdi>
+                  <bdi dir="ltr"><CountUp value={stat.value} /></bdi>
                 </dd>
               </div>
             ))}
@@ -90,7 +92,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           </div>
           <p className="max-w-xs text-[0.9375rem] text-cream/75">{projects.intro}</p>
         </div>
-        <div className="relative h-[clamp(37.5rem,80svh,45rem)] overflow-hidden">
+        <div className="wipe relative h-[clamp(37.5rem,80svh,45rem)] overflow-hidden">
           <div className="drift absolute inset-0">
             <Image src={renders.sunset} alt={dict.gallery.renders.sunset.alt} fill placeholder="blur" sizes="100vw" className="object-cover object-[34%_center] lg:object-center" />
           </div>
@@ -110,6 +112,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <FloorExplorer text={dict.explorer} />
       <DiaryStrip text={dict.diary} lang={lang} link={{ href: site.instagram, label: dict.footer.follow }} />
       <Visit text={dict.visit} book={book} />
-    </>
+    </ViewTransition>
   );
 }

@@ -152,7 +152,7 @@
     font-weight: 500;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    transition: color 0.45s cubic-bezier(0.2, 0.7, 0.1, 1), border-color 0.45s;
+    transition: color 0.45s cubic-bezier(0.2, 0.7, 0.1, 1), border-color 0.45s, translate 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
   }
 
   .button-gold::before,
@@ -296,9 +296,12 @@
     transition: fill 0.2s, stroke 0.2s;
   }
 
+  /* The chosen floor's outline traces itself in gold, then the floor fills. */
   .floor-shape.is-on {
     fill: rgb(210 189 143 / 0.28);
     stroke: var(--color-gold);
+    stroke-dasharray: 1;
+    animation: trace 0.9s cubic-bezier(0.6, 0, 0.2, 1) both;
   }
 
   /* Questions on night, divided by thin gold lines. */
@@ -367,6 +370,94 @@
   }
   to {
     transform: scale(1);
+  }
+}
+
+/* Scroll motion. Only transforms (and the small clip on headings) move, so it stays on the
+   compositor; the position on the page decides each step, so scrolling back reverses it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Headings rise into place from behind a mask as they come into view. */
+    main :is(.title-1, .title-hero):not(.hero-in *) {
+      animation: headline linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    /* Pictures: a night curtain draws back across them as they enter. */
+    .wipe::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: var(--color-night);
+      transform-origin: right;
+      pointer-events: none;
+      animation: wipe linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+
+    [dir="rtl"] .wipe::after {
+      transform-origin: left;
+    }
+  }
+}
+
+@keyframes headline {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(0.5em);
+  }
+  to {
+    clip-path: inset(0 0 -0.3em 0);
+    transform: none;
+  }
+}
+
+@keyframes wipe {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+    fill-opacity: 0;
+  }
+  60% {
+    fill-opacity: 0;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Moving between pages: the old page fades, the new one rises in (React's ViewTransition). */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(.page-exit) {
+    animation: 0.3s ease both page-out;
+  }
+
+  ::view-transition-new(.page-enter) {
+    animation: 0.6s cubic-bezier(0.2, 0.7, 0.1, 1) 0.1s both page-in;
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
   }
 }
 
@@ -439,6 +530,10 @@
 @media (prefers-reduced-motion: reduce) {
   .logo-reveal {
     display: none;
+  }
+
+  .floor-shape.is-on {
+    animation: none;
   }
 
   :is(.button-gold, .button-ghost, .button-ink)::before {

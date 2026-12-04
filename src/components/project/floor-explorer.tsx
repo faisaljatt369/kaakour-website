@@ -28,7 +28,7 @@ export function FloorExplorer({ text }: FloorExplorerProps) {
 
   return (
     <section id="explorer" aria-labelledby="explorer-title" className="grid bg-night lg:grid-cols-[1.6fr_1fr]">
-      <div className="relative aspect-1800/1005 overflow-hidden text-cream lg:aspect-auto lg:min-h-[44rem]">
+      <div className="wipe relative aspect-1800/1005 overflow-hidden text-cream lg:aspect-auto lg:min-h-[44rem]">
         <Image src={renders.frontDay} alt={text.imageAlt} fill placeholder="blur" sizes="(min-width: 64rem) 63vw, 100vw" className="object-cover" />
         {/* Night sits on top and fades in, so the switch is instant and the outlines stay in place. */}
         <Image src={renders.frontNight} alt="" fill sizes="(min-width: 64rem) 63vw, 100vw" className={`object-cover transition-opacity duration-700 ${night ? "opacity-100" : "opacity-0"}`} />
@@ -39,6 +39,7 @@ export function FloorExplorer({ text }: FloorExplorerProps) {
             <polygon
               key={floor.level}
               points={floor.points}
+              pathLength={1}
               onMouseEnter={() => setHovered(floor.level)}
               onMouseLeave={() => setHovered(null)}
               onClick={() => setSelected(floor.level)}

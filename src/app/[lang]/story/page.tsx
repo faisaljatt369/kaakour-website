@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 
 import { Arrow } from "@/components/arrow";
+import { CountUp } from "@/components/count-up";
 import { PageHero } from "@/components/page-hero";
 import { Visit } from "@/components/visit";
 import { diary, renders } from "@/content/images";
@@ -32,7 +34,7 @@ export default async function StoryPage({ params }: PageProps<"/[lang]/story">) 
   const photos = walls.photos.map((photo, index) => ({ photo, alt: dict.diary.days.walls.alts[index] }));
 
   return (
-    <>
+    <ViewTransition enter="page-enter" exit="page-exit">
       <PageHero
         media={
           <picture>
@@ -50,7 +52,7 @@ export default async function StoryPage({ params }: PageProps<"/[lang]/story">) 
         {story.chapters.map((chapter) => (
           <li key={chapter.year} className="border-t-2 border-gold px-6 pt-10 pb-12 lg:px-14 lg:pt-12 lg:pb-14 lg:first:ps-[var(--edge)]">
             <p className="font-serif text-[2.875rem] leading-none text-gold">
-              <bdi dir="ltr">{chapter.year}</bdi>
+              <bdi dir="ltr"><CountUp value={chapter.year} /></bdi>
             </p>
             <h2 className="label mt-5">{chapter.title}</h2>
             <p className="mt-3 max-w-sm text-[0.9375rem] text-cream/75">{chapter.text}</p>
@@ -69,7 +71,7 @@ export default async function StoryPage({ params }: PageProps<"/[lang]/story">) 
         </div>
         <ol className="flex snap-x snap-mandatory gap-0.5 overflow-x-auto [scrollbar-width:none] lg:grid lg:grid-cols-5 lg:overflow-visible">
           {dict.home.film.stages.map((stage, index) => (
-            <li key={stage.name} className="relative h-110 w-[70vw] shrink-0 snap-start overflow-hidden sm:w-[40vw] lg:h-130 lg:w-auto">
+            <li key={stage.name} className="wipe relative h-110 w-[70vw] shrink-0 snap-start overflow-hidden sm:w-[40vw] lg:h-130 lg:w-auto">
               {/* The upright still of each stage suits the tall tile. */}
               <Image src={filmStill(index + 1, true)} alt="" fill sizes="(min-width: 64rem) 20vw, 70vw" className="object-cover" />
               <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-night/92 to-transparent px-5 pt-28 pb-6">
@@ -94,7 +96,7 @@ export default async function StoryPage({ params }: PageProps<"/[lang]/story">) 
         </div>
         <div className="grid grid-cols-3 gap-0.5">
           {photos.map(({ photo, alt }) => (
-            <div key={photo.src} className="relative h-72 overflow-hidden lg:h-full lg:min-h-130">
+            <div key={photo.src} className="wipe relative h-72 overflow-hidden lg:h-full lg:min-h-130">
               <Image src={photo} alt={alt} fill placeholder="blur" sizes="(min-width: 64rem) 20vw, 33vw" className="object-cover" />
             </div>
           ))}
@@ -103,7 +105,7 @@ export default async function StoryPage({ params }: PageProps<"/[lang]/story">) 
 
       {/* OROS, the first development. */}
       <div className="h-25 bg-night max-lg:hidden" aria-hidden="true" />
-      <section aria-labelledby="oros-title" className="relative h-[36rem] overflow-hidden bg-night text-cream lg:h-160">
+      <section aria-labelledby="oros-title" className="wipe relative h-[36rem] overflow-hidden bg-night text-cream lg:h-160">
         <div className="drift absolute inset-0">
           <Image src={renders.sunset} alt={dict.gallery.renders.sunset.alt} fill placeholder="blur" sizes="100vw" className="object-cover object-[34%_center] lg:object-center" />
         </div>
@@ -119,6 +121,6 @@ export default async function StoryPage({ params }: PageProps<"/[lang]/story">) 
       </section>
 
       <Visit text={dict.visit} book={{ href: `/${lang}/contact#book`, label: dict.nav.bookVisit }} />
-    </>
+    </ViewTransition>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 
 import { PageHero } from "@/components/page-hero";
 import { VisitForm } from "@/components/visit-form";
@@ -29,7 +30,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
   const bookingOpen = leadsConfigured() && visitHours.slots.length > 0;
 
   return (
-    <>
+    <ViewTransition enter="page-enter" exit="page-exit">
       <PageHero
         height="short"
         media={<Image src={images.wideView} alt="" fill preload placeholder="blur" sizes="100vw" className="object-cover object-[center_55%]" />}
@@ -55,7 +56,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
 
           <p className="eyebrow mt-12 text-gold">{contact.siteLabel}</p>
           <p className="mt-4">{dict.footer.location}</p>
-          <div className="relative mt-5 aspect-16/10 overflow-hidden">
+          <div className="wipe relative mt-5 aspect-16/10 overflow-hidden">
             <Image src={sitePhoto} alt={dict.diary.days.walls.alts[2]} fill placeholder="blur" sizes="(min-width: 64rem) 34vw, 100vw" className="object-cover" />
           </div>
           <a href={site.map} className="button-ghost mt-5 max-sm:w-full">{contact.map}</a>
@@ -85,6 +86,6 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
           )}
         </div>
       </section>
-    </>
+    </ViewTransition>
   );
 }

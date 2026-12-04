@@ -33,6 +33,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 // so the lookup sits inside Suspense and the rest of the page can show at once.
 export default function ProjectPage({ params }: Props) {
   return (
+    // No page transition on this page: around content that streams in, React's ViewTransition held
+    // it back past the first paint and the footer jumped down (layout shift 1.0, measured 4 Dec).
     <Suspense fallback={null}>
       <ProjectContent params={params} />
     </Suspense>
