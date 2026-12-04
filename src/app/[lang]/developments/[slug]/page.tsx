@@ -1,9 +1,18 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-import { PageIntro } from "@/components/page-intro";
+import { Faq } from "@/components/faq";
+import { DiaryStrip } from "@/components/home/diary-strip";
+import { PageHero } from "@/components/page-hero";
+import { FactsStrip } from "@/components/project/facts-strip";
+import { FloorExplorer } from "@/components/project/floor-explorer";
+import { Gallery } from "@/components/project/gallery";
+import { Visit } from "@/components/visit";
 import { findProject, projects } from "@/content/projects";
+import { renders } from "@/content/images";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 
@@ -38,18 +47,50 @@ async function ProjectContent({ params }: Pick<Props, "params">) {
   if (!project) notFound();
 
   const dict = await getDictionary(lang);
+  const fact = (index: number) => dict.facts.items[index].value;
+  const book = { href: `/${lang}/contact#book`, label: dict.nav.bookVisit };
+  const { renders: text } = dict.gallery;
 
   return (
-    <PageIntro eyebrow={dict.developments.eyebrow} title={project.name}>
-      <p className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-lg text-text">
-        <span>{project.location[lang]}</span>
-        {project.status === "current" ? (
-          <span className="label inline-flex items-center gap-2 rounded-full bg-panel-raised px-4 py-2.5">
-            <span className="size-2 rounded-full bg-reserved" aria-hidden="true" />
-            {dict.developments.underConstruction}
-          </span>
-        ) : null}
-      </p>
-    </PageIntro>
+    <>
+      <PageHero
+        height="full"
+        large
+        media={<Image src={renders.sunset} alt={text.sunset.alt} fill preload placeholder="blur" sizes="100vw" className="object-cover object-[34%_center] lg:object-[center_45%]" />}
+        label={
+          <p className="label inline-flex h-7.5 items-center border border-gold bg-night/50 px-3.5 text-gold">
+            {project.status === "current" ? dict.developments.underConstruction : dict.developments.eyebrow}
+          </p>
+        }
+        title={project.name}
+        text={dict.home.projects.oros}
+        actions={
+          <>
+            <Link href={book.href} className="button-gold max-sm:flex-1">{book.label}</Link>
+            <a href="#explorer" className="button-ghost max-sm:hidden">{dict.explorer.title}</a>
+          </>
+        }
+        bar={[fact(0), fact(1), fact(3)]}
+      />
+      <FactsStrip items={dict.facts.items.slice(0, 6)} eyebrow={dict.facts.eyebrow} image={renders.balcony} />
+      <FloorExplorer text={dict.explorer} />
+      <Gallery
+        eyebrow={dict.gallery.label}
+        title={dict.gallery.title}
+        intro={dict.gallery.intro}
+        pictures={[
+          { image: renders.sideDay, ...text.sideDay },
+          { image: renders.sideNight, ...text.sideNight },
+          { image: renders.entrance, ...text.entrance },
+          { image: renders.balcony, ...text.balcony },
+          { image: renders.detail, ...text.detail },
+          { image: renders.view, ...text.view },
+          { image: renders.sunset, ...text.sunset, position: "object-[30%_center]" },
+        ]}
+      />
+      <DiaryStrip text={dict.diary} lang={lang} />
+      <Faq text={dict.faq} />
+      <Visit text={dict.visit} book={book} />
+    </>
   );
 }

@@ -10,10 +10,12 @@ import { getDictionary } from "@/i18n/get-dictionary";
 
 import "../globals.css";
 
+// The optical size axis gives headlines the fine, high-contrast display cut instead of the text cut.
 const latinSerif = Bodoni_Moda({
   variable: "--font-latin-serif",
   subsets: ["latin"],
   style: ["normal", "italic"],
+  axes: ["opsz"],
 });
 
 const latinSans = Inter({
@@ -67,13 +69,13 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       <body className="min-h-svh">
         <a
           href="#content"
-          className="label sr-only rounded-full bg-gold px-5 py-3 text-ink focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[80]"
+          className="button-gold sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[80]"
         >
           {dict.nav.skipToContent}
         </a>
         <SiteHeader lang={lang} dict={dict} />
         <main id="content">{children}</main>
-        <SiteFooter dict={dict} />
+        <SiteFooter lang={lang} dict={dict} />
         <MobileBar lang={lang} dict={dict} />
       </body>
     </html>

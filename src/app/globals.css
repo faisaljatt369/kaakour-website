@@ -1,9 +1,19 @@
 @import "tailwindcss";
 
-/* Colours and fonts from the approved mockups. */
 :root {
+  /* Content sits in a centred column of at most 1440 px; backgrounds and pictures stay full width.
+     --edge is the space from the screen edge to that column, for panels that start at the edge. */
+  --gutter: 1.5rem;
+  --edge: max(var(--gutter), calc((100vw - 90rem) / 2 + var(--gutter)));
   --kd-display: var(--font-latin-serif), Georgia, serif;
   --kd-body: var(--font-latin-sans), "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Outside the layers on purpose: a rule inside a layer cannot override the unlayered :root above. */
+@media (min-width: 64rem) {
+  :root {
+    --gutter: 2.5rem;
+  }
 }
 
 /* Arabic uses its own typefaces; Inter stays as the fallback for numbers and Latin words. */
@@ -13,53 +23,355 @@
 }
 
 @theme inline {
-  --color-ink: #090b10;
-  --color-panel: #0e1016;
-  --color-panel-raised: #11141b;
-  --color-stone: #ece6da;
-  --color-stone-ink: #15171c;
-  --color-stone-muted: #5a554c;
+  --color-paper: #fbf9f5;
+  --color-stone: #f1ece2;
+  --color-line: #ddd5c6;
+  --color-ink: #15171c;
+  --color-soft: #5c584f;
   --color-gold: #d2bd8f;
-  --color-gold-light: #ebddb8;
-  --color-gold-dark: #6b5427;
-  --color-text: #f3efe7;
-  --color-muted: #a39e94;
-  --color-available: #93d4b8;
-  --color-reserved: #d99a3d;
-  --color-sold: #5c5f66;
+  --color-gold-dark: #7a5f2b;
+  --color-night: #0c0e13;
+  --color-cream: #f3efe7;
+  --color-reserved: #c98a2e;
 
   --font-serif: var(--kd-display);
   --font-sans: var(--kd-body);
 }
 
 @layer base {
-  html {
-    background: var(--color-ink);
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.7;
   }
 
-  body {
-    background: var(--color-ink);
-    color: var(--color-text);
-    font-family: var(--font-sans);
-    font-weight: 300;
+  /* Links to a section stop below the fixed header. */
+  section[id] {
+    scroll-margin-top: 5.5rem;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--color-gold-dark);
     outline-offset: 3px;
   }
 }
 
 @layer components {
-  /* Small spaced-out labels. Arabic letters must stay joined, so spacing is removed there. */
+  .wrap,
+  .wide {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 90rem;
+    padding-inline: var(--gutter);
+  }
+
+  /* Type scale: three heading sizes only, kept small on purpose (46 px at most). Elegance comes from
+     the serif's display cut and tight spacing, not from size. */
+  .title-1,
+  .title-2,
+  .title-3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 1.16;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+
+  .title-1 {
+    font-size: clamp(2rem, 3.1vw, 2.875rem);
+  }
+
+  .title-2 {
+    font-size: clamp(1.6rem, 2.3vw, 2.125rem);
+  }
+
+  .title-3 {
+    font-size: 1.25rem;
+  }
+
+  /* A page or project name on its own over a picture. */
+  .title-hero {
+    font-family: var(--font-serif);
+    font-size: clamp(2.75rem, 5vw, 4.5rem);
+    line-height: 1.15;
+  }
+
+  [dir="rtl"] :is(.title-1, .title-2, .title-3) {
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
+  /* Small spaced capitals, for list headings and fact names. */
   .label {
     font-size: 0.75rem;
-    letter-spacing: 0.16em;
+    font-weight: 500;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
   }
 
-  [dir="rtl"] .label {
+  /* Small label above a heading: spaced capitals after a short line. */
+  /* A block of its own, as wide as its text, so it never sits on a line beside a button. */
+  .eyebrow {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 0.9rem;
+    color: var(--color-gold-dark);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.7;
+  }
+
+
+  /* Buttons fill from the reading start on hover; only a transform moves. */
+  .button-gold,
+  .button-ghost,
+  .button-ink {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    overflow: hidden;
+    padding-inline: 1.9rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: color 0.45s cubic-bezier(0.2, 0.7, 0.1, 1), border-color 0.45s;
+  }
+
+  .button-gold::before,
+  .button-ghost::before,
+  .button-ink::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.1, 1);
+  }
+
+  [dir="rtl"] :is(.button-gold, .button-ghost, .button-ink)::before {
+    transform-origin: right;
+  }
+
+  :is(.button-gold, .button-ghost, .button-ink):hover::before {
+    transform: scaleX(1);
+  }
+
+  .button-gold {
+    background: var(--color-gold);
+    color: var(--color-night);
+  }
+
+  .button-gold::before {
+    background: var(--color-cream);
+  }
+
+  .button-ghost {
+    border: 1px solid rgb(210 189 143 / 0.8);
+  }
+
+  .button-ghost::before {
+    background: var(--color-gold);
+  }
+
+  .button-ghost:hover {
+    border-color: var(--color-gold);
+    color: var(--color-night);
+  }
+
+  /* The outline button on light panels. */
+  .button-ink {
+    border: 1px solid var(--color-ink);
+    color: var(--color-ink);
+  }
+
+  .button-ink::before {
+    background: var(--color-ink);
+  }
+
+  .button-ink:hover {
+    color: var(--color-cream);
+  }
+
+  /* Arabic has no capitals, and spacing letters breaks the joined script. :lang also catches the
+     Arabic language link on the English site. */
+  :is(.button-gold, .button-ghost, .button-ink, .eyebrow, .label, .nav-link):lang(ar) {
+    font-size: 0.9375rem;
     letter-spacing: 0;
-    font-size: 0.875rem;
+    text-transform: none;
+  }
+
+  /* Header links: a thin gold line grows under the link on hover and stays on the current page. */
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0.55rem;
+    height: 1px;
+    background: var(--color-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.1, 1);
+  }
+
+  [dir="rtl"] .nav-link::after {
+    transform-origin: right;
+  }
+
+  .nav-link:hover,
+  .nav-link.is-active {
+    color: var(--color-gold);
+  }
+
+  .nav-link:hover::after,
+  .nav-link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .menu {
+    margin: 0;
+    margin-inline-end: auto;
+    width: min(28rem, 100vw);
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    background: var(--color-night);
+    color: var(--color-cream);
+  }
+
+  .menu::backdrop {
+    background: rgb(12 14 19 / 0.55);
+  }
+
+  .floor-row {
+    display: flex;
+    width: 100%;
+    min-height: 3.5rem;
+    align-items: center;
+    justify-content: space-between;
+    text-align: start;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .floor-row:hover,
+  .floor-row.is-on {
+    color: var(--color-gold-dark);
+  }
+
+  .floor-shape {
+    cursor: pointer;
+    fill: transparent;
+    stroke: transparent;
+    stroke-width: 1.5;
+    transition: fill 0.2s, stroke 0.2s;
+  }
+
+  .floor-shape.is-on {
+    fill: rgb(210 189 143 / 0.28);
+    stroke: var(--color-gold);
+  }
+
+  /* Questions on night, divided by thin gold lines. */
+  .faq-item {
+    border-top: 1px solid rgb(210 189 143 / 0.3);
+  }
+
+  .faq-item summary {
+    display: flex;
+    cursor: pointer;
+    list-style: none;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1.35rem;
+    font-size: 1.0625rem;
+    font-weight: 500;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary::after {
+    content: "+";
+    color: var(--color-gold);
+  }
+
+  .faq-item[open] summary::after {
+    content: "−";
+  }
+}
+
+/* Text rises gently into place. Only opacity and transform move, off the main thread. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+/* Large pictures settle from a slight zoom as they pass through the screen. Put it on a wrapper,
+   not on the image, so the hover zoom still works. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .drift {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.button-gold, .button-ghost, .button-ink)::before {
+    transition: none;
   }
 }

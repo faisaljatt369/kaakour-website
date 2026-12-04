@@ -5,4 +5,6 @@ export const site = {
     { display: "03 267 749", href: "tel:+9613267749" },
   ],
   instagram: "https://instagram.com/kaakourdevelopment",
+  // The town, until Muhammad sends the exact site location.
+  map: "https://www.google.com/maps/search/?api=1&query=Baassir%2C%20Chouf%2C%20Lebanon",
 } as const;
