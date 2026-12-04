@@ -51,7 +51,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </picture>
         <div className="absolute inset-0 max-lg:bg-night/85 lg:bg-[linear-gradient(90deg,rgb(12_14_19/0.95)_0,rgb(12_14_19/0.82)_45%,rgb(12_14_19/0.35)_100%)] rtl:lg:bg-[linear-gradient(270deg,rgb(12_14_19/0.95)_0,rgb(12_14_19/0.82)_45%,rgb(12_14_19/0.35)_100%)]" aria-hidden="true" />
         <div className="wide relative pt-18 lg:pt-30">
-          <div className="reveal max-w-2xl">
+          <div className="max-w-2xl">
             <p className="eyebrow text-gold">{statement.eyebrow}</p>
             <h2 id="statement-title" className="title-1 mt-5">{statement.title}</h2>
             <p className="mt-5 text-cream/80">{statement.text}</p>

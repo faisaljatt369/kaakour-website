@@ -4,8 +4,11 @@ import { notFound } from "next/navigation";
 
 import { MagneticButtons } from "@/components/magnetic-buttons";
 import { MobileBar } from "@/components/mobile-bar";
+import { Parallax } from "@/components/parallax";
+import { RevealOnScroll } from "@/components/reveal-on-scroll";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { SmoothScroll } from "@/components/smooth-scroll";
 import { directionOf, hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 
@@ -79,6 +82,9 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <SiteFooter lang={lang} dict={dict} />
         <MobileBar lang={lang} dict={dict} />
         <MagneticButtons />
+        <RevealOnScroll />
+        <Parallax />
+        <SmoothScroll />
       </body>
     </html>
   );

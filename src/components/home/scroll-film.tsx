@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { CountUp } from "@/components/count-up";
 import { logoPath } from "@/components/logo";
 import type { Dictionary } from "@/i18n/dictionaries/en";
-import { FILM_STOPS, SCROLL_FRAMES, filmStill, scrollFrame } from "@/lib/film";
+import { FILM_STOPS, SCROLL_FIRST, SCROLL_FRAMES, filmStill, scrollFrame } from "@/lib/film";
 
 type ScrollFilmProps = {
   text: Dictionary["home"]["film"];
@@ -29,14 +29,14 @@ const LANES = 16;
 
 // Every 16th frame loads first, so the whole film can be scrubbed at once at low detail; then the
 // rest load from the start, staying ahead of a visitor who scrolls forward.
-function loadOrder(count: number): number[] {
-  const rough = Array.from({ length: Math.ceil(count / 16) }, (_, index) => index * 16);
-  const rest = Array.from({ length: count }, (_, index) => index).filter((index) => index % 16 !== 0);
-  return [...rough, ...rest];
+function loadOrder(first: number, count: number): number[] {
+  const all = Array.from({ length: count - first }, (_, index) => first + index);
+  const rough = all.filter((index) => (index - first) % 16 === 0);
+  return [...rough, ...all.filter((index) => (index - first) % 16 !== 0)];
 }
 
-function stageAt(progress: number): number {
-  const filmProgress = Math.min(progress / FILM_SHARE, 1);
+// The stage at a point in the film (0 is its start, 1 its end).
+function stageAt(filmProgress: number): number {
   let stage = 0;
   STAGE_STARTS.forEach((start, index) => {
     if (filmProgress >= start) stage = index;
@@ -72,6 +72,9 @@ export function ScrollFilm({ text, explore, story }: ScrollFilmProps) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const count = portrait ? SCROLL_FRAMES.upright : SCROLL_FRAMES.wide;
+    const first = portrait ? SCROLL_FIRST.upright : SCROLL_FIRST.wide;
+    // The frame for a scroll position: the top of the section shows the first frame that is not black.
+    const frameAt = (progress: number) => first + Math.min(progress / FILM_SHARE, 1) * (count - 1 - first);
     const frames: (HTMLImageElement | undefined)[] = new Array(count);
     let cancelled = false;
     let shown = 0;
@@ -140,7 +143,7 @@ export function ScrollFilm({ text, explore, story }: ScrollFilmProps) {
 
     const tick = () => {
       const progress = progressNow();
-      const target = Math.min(progress / FILM_SHARE, 1) * (count - 1);
+      const target = frameAt(progress);
       shown += (target - shown) * EASE;
       if (Math.abs(target - shown) < 0.01) shown = target;
       draw(shown);
@@ -148,7 +151,7 @@ export function ScrollFilm({ text, explore, story }: ScrollFilmProps) {
       // Set directly instead of through React, as it is checked on every frame.
       if (hintRef.current) hintRef.current.style.opacity = progress > 0.02 ? "0" : "";
 
-      const nextStage = stageAt(progress);
+      const nextStage = stageAt(target / (count - 1));
       if (nextStage !== lastStage) {
         lastStage = nextStage;
         setStage(nextStage);
@@ -176,7 +179,7 @@ export function ScrollFilm({ text, explore, story }: ScrollFilmProps) {
 
     // Downloads in the coarse-to-fine order. The next download starts as soon as a file arrives;
     // decoding happens beside it, so a lane never waits on the decoder.
-    const queue = loadOrder(count);
+    const queue = loadOrder(first, count);
     const next = (): void => {
       const index = queue.shift();
       if (index === undefined || cancelled) return;
@@ -204,7 +207,7 @@ export function ScrollFilm({ text, explore, story }: ScrollFilmProps) {
     };
 
     fit();
-    shown = Math.min(progressNow() / FILM_SHARE, 1) * (count - 1);
+    shown = frameAt(progressNow());
     resize.observe(canvas);
     observer.observe(section);
     for (let lane = 0; lane < LANES; lane += 1) next();
@@ -234,8 +237,8 @@ export function ScrollFilm({ text, explore, story }: ScrollFilmProps) {
         <picture>
           <source media="(prefers-reduced-motion: reduce) and (orientation: portrait)" srcSet={filmStill(LAST_STAGE, true)} />
           <source media="(prefers-reduced-motion: reduce)" srcSet={filmStill(LAST_STAGE, false)} />
-          <source media="(orientation: portrait)" srcSet={scrollFrame(0, true)} />
-          <img src={scrollFrame(0, false)} alt="" fetchPriority="high" className="absolute inset-0 size-full object-cover" />
+          <source media="(orientation: portrait)" srcSet={scrollFrame(SCROLL_FIRST.upright, true)} />
+          <img src={scrollFrame(SCROLL_FIRST.wide, false)} alt="" fetchPriority="high" className="absolute inset-0 size-full object-cover" />
         </picture>
         <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 size-full motion-reduce:hidden" />
 

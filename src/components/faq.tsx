@@ -1,8 +1,9 @@
+import { FaqMotion } from "@/components/faq-motion";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 
 type FaqProps = { text: Dictionary["faq"] };
 
-// Two columns of questions on night; every answer opens without script.
+// Two columns of questions on night; every answer opens without script, and slides with it.
 export function Faq({ text }: FaqProps) {
   const half = Math.ceil(text.items.length / 2);
   const columns = [text.items.slice(0, half), text.items.slice(half)];
@@ -25,6 +26,7 @@ export function Faq({ text }: FaqProps) {
           ))}
         </div>
       </div>
+      <FaqMotion />
     </section>
   );
 }

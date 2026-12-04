@@ -9,9 +9,6 @@ import { DiaryStrip } from "@/components/home/diary-strip";
 import { ScrollFilm } from "@/components/home/scroll-film";
 import { FactsStrip } from "@/components/project/facts-strip";
 import { FloorExplorer } from "@/components/project/floor-explorer";
-import { Parallax } from "@/components/parallax";
-import { RevealOnScroll } from "@/components/reveal-on-scroll";
-import { SmoothScroll } from "@/components/smooth-scroll";
 import { Visit } from "@/components/visit";
 import { site } from "@/config/site";
 import { images, renders } from "@/content/images";
@@ -21,7 +18,7 @@ import { getDictionary } from "@/i18n/get-dictionary";
 
 // Test page for Muhammad and Kostya, not linked from the site and kept out of search: the homepage
 // with the opening film moved by the scroll and telling the company story (so the "About Kaakour"
-// section is left out), and every section animating in as it comes into view.
+// section is left out).
 // If approved, this replaces the homepage and the page is deleted.
 export const metadata: Metadata = { title: "Motion test", robots: { index: false, follow: false } };
 
@@ -38,7 +35,7 @@ export default async function MotionTestPage({ params }: PageProps<"/[lang]/test
   const book = { href: `/${lang}/contact#book`, label: dict.nav.bookVisit };
 
   return (
-    <div className="motion-test">
+    <>
       <ScrollFilm
         text={film}
         explore={{ href: orosHref, label: projects.explore }}
@@ -85,9 +82,6 @@ export default async function MotionTestPage({ params }: PageProps<"/[lang]/test
       <FloorExplorer text={dict.explorer} />
       <DiaryStrip text={dict.diary} lang={lang} link={{ href: site.instagram, label: dict.footer.follow }} />
       <Visit text={dict.visit} book={book} />
-      <RevealOnScroll />
-      <Parallax />
-      <SmoothScroll />
-    </div>
+    </>
   );
 }

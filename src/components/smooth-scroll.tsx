@@ -4,9 +4,9 @@ import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { useEffect } from "react";
 
-// Smooth scrolling (Lenis, approved by Faisal 5 Dec): the mouse wheel glides instead of jumping, so
-// the scroll film, the reveals and the parallax all move evenly. Phones keep their own touch scroll,
-// which is already smooth. Off for visitors who ask for less motion.
+// Smooth scrolling on every page (Lenis, approved by Faisal 5 Dec): the mouse wheel glides instead of
+// jumping, so the scroll film, the reveals and the parallax all move evenly. Phones keep their own
+// touch scroll, which is already smooth. Off for visitors who ask for less motion.
 export function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

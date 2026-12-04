@@ -18,6 +18,9 @@ export const filmStill = (stage: number, portrait: boolean): string =>
 // 1600 x 900 for wide screens and at 608 x 1080 from the 9:16 film for upright screens. Kostya's
 // camera moves slowly, so 8 a second looks smooth and keeps the download to about 8 MB.
 export const SCROLL_FRAMES = { wide: 208, upright: 217 } as const;
+// The film opens on black for about two seconds; the scroll film starts at the first frame where the
+// blueprint shows, so the top of the page is never a black screen.
+export const SCROLL_FIRST = { wide: 15, upright: 11 } as const;
 
 export const scrollFrame = (index: number, portrait: boolean): string =>
   `${FILM_FOLDER}/scroll8/${portrait ? "m" : "d"}/${String(index + 1).padStart(3, "0")}.webp`;
