@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
+import { CountUp } from "@/components/count-up";
 import { logoPath } from "@/components/logo";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { FILM_STOPS, SCROLL_FRAMES, filmStill, scrollFrame } from "@/lib/film";
@@ -17,8 +18,8 @@ const LAST_STAGE = FILM_STOPS.length - 1;
 const FILM_END = FILM_STOPS[LAST_STAGE];
 // Where each stage starts, as a share of the scroll (0 to 1).
 const STAGE_STARTS = FILM_STOPS.slice(0, -1).map((stop) => stop / FILM_END);
-// The last part of the scroll holds the finished logo while the headline rises in.
-const FILM_SHARE = 0.9;
+// The film ends a little before the section does, so the finished logo holds for a moment.
+const FILM_SHARE = 0.94;
 // How far the shown frame moves toward the scroll position on each screen refresh. The page scroll
 // is already smoothed (Lenis on desktop, the phone's own on touch), so this only takes the edge off.
 const EASE = 0.35;
@@ -152,7 +153,8 @@ export function ScrollFilm({ text, explore, story }: ScrollFilmProps) {
         lastStage = nextStage;
         setStage(nextStage);
       }
-      const nextDone = progress >= FILM_SHARE - 0.02;
+      // The last stage, the finished logo, brings in the headline.
+      const nextDone = nextStage >= LAST_STAGE - 1;
       if (nextDone !== lastDone) {
         lastDone = nextDone;
         setDone(nextDone);
@@ -216,6 +218,9 @@ export function ScrollFilm({ text, explore, story }: ScrollFilmProps) {
     };
   }, [portrait]);
 
+  const chapterIndex = Math.min(stage, text.chapters.length - 1);
+  const chapter = text.chapters[chapterIndex];
+
   return (
     <section
       ref={sectionRef}
@@ -237,25 +242,31 @@ export function ScrollFilm({ text, explore, story }: ScrollFilmProps) {
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(12_14_19/0.6)_0,transparent_22%,transparent_52%,rgb(12_14_19/0.9)_100%)]" aria-hidden="true" />
         <div className="absolute inset-0 max-lg:hidden bg-[linear-gradient(90deg,rgb(12_14_19/0.55)_0,transparent_42%)] rtl:bg-[linear-gradient(270deg,rgb(12_14_19/0.55)_0,transparent_42%)]" aria-hidden="true" />
 
-        {/* The stage on screen: its number, name and line. A new key replays the rise. */}
+        {/* Extra shade under the text on phones, where it sits over the building and the bright sky. */}
+        <div
+          className="absolute inset-0 bg-[linear-gradient(0deg,rgb(12_14_19/0.92)_0,rgb(12_14_19/0.6)_40%,transparent_70%)] lg:hidden"
+          aria-hidden="true"
+        />
+
+        {/* The company story, one chapter per stage of the film. A new key replays the rise, and a
+            number (1999, 25+) counts up as its chapter comes in. */}
         <div
           aria-hidden={done}
           className={`wide absolute inset-x-0 bottom-28 transition-opacity duration-500 lg:bottom-20 motion-reduce:hidden ${done ? "opacity-0" : "opacity-100"}`}
         >
-          <div key={stage} className="film-stage max-w-xl">
-            <p className="label text-gold">
-              <bdi dir="ltr">{String(stage + 1).padStart(2, "0")} / {String(STAGE_STARTS.length).padStart(2, "0")}</bdi>
-            </p>
-            <p className="title-1 mt-4">{text.stages[stage].name}</p>
-            <p className="mt-3 max-w-md text-cream/80">{text.stages[stage].line}</p>
+          <div key={chapterIndex} className="film-stage max-w-xl">
+            <p className="eyebrow text-gold">{chapter.label}</p>
+            {/* Short titles (1999, 25+, OROS) are shown as large figures; sentences as a heading. */}
+            {chapter.title.length <= 5 ? (
+              <p className="mt-4 font-serif text-[4.5rem] leading-none text-gold lg:text-[7.5rem]">
+                <bdi dir="ltr"><CountUp value={chapter.title} now /></bdi>
+              </p>
+            ) : (
+              <p className="title-1 mt-5">{chapter.title}</p>
+            )}
+            <p className="mt-4 max-w-md text-cream/80">{chapter.text}</p>
           </div>
         </div>
-
-        {/* Extra shade under the headline: on phones it sits over the bright glass of the logo. */}
-        <div
-          className={`absolute inset-0 bg-[linear-gradient(0deg,rgb(12_14_19/0.92)_0,rgb(12_14_19/0.6)_40%,transparent_70%)] transition-opacity duration-700 lg:hidden motion-reduce:opacity-100 ${done ? "opacity-100" : "opacity-0"}`}
-          aria-hidden="true"
-        />
 
         {/* The end of the film: the headline and the way in. */}
         <div
