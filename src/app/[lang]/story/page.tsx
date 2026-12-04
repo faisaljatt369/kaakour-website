@@ -27,13 +27,9 @@ export default async function StoryPage({ params }: PageProps<"/[lang]/story">) 
   const dict = await getDictionary(lang);
   const { story } = dict;
   const orosHref = `/${lang}/developments/oros`;
-  // Three real site photos: the two newest from the walls day and the first from the slab day.
-  const [walls, slab] = diary;
-  const photos = [
-    { photo: walls.photos[0], alt: dict.diary.days.walls.alts[0] },
-    { photo: walls.photos[1], alt: dict.diary.days.walls.alts[1] },
-    { photo: slab.photos[0], alt: dict.diary.days.slab.alts[0] },
-  ];
+  // The three real site photos the site uses.
+  const [walls] = diary;
+  const photos = walls.photos.map((photo, index) => ({ photo, alt: dict.diary.days.walls.alts[index] }));
 
   return (
     <>

@@ -24,7 +24,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
   const dict = await getDictionary(lang);
   const { contact } = dict;
   // "The site and the sea", a real photo from 30 November 2026.
-  const sitePhoto = diary[0].photos[1];
+  const sitePhoto = diary[0].photos[2];
   // The form shows once the database keys and the sales team's visiting hours are both in place.
   const bookingOpen = leadsConfigured() && visitHours.slots.length > 0;
 
@@ -56,7 +56,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
           <p className="eyebrow mt-12 text-gold">{contact.siteLabel}</p>
           <p className="mt-4">{dict.footer.location}</p>
           <div className="relative mt-5 aspect-16/10 overflow-hidden">
-            <Image src={sitePhoto} alt={dict.diary.days.walls.alts[1]} fill placeholder="blur" sizes="(min-width: 64rem) 34vw, 100vw" className="object-cover" />
+            <Image src={sitePhoto} alt={dict.diary.days.walls.alts[2]} fill placeholder="blur" sizes="(min-width: 64rem) 34vw, 100vw" className="object-cover" />
           </div>
           <a href={site.map} className="button-ghost mt-5 max-sm:w-full">{contact.map}</a>
 

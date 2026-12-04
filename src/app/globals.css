@@ -370,7 +370,77 @@
   }
 }
 
+/* The homepage opening: the logo draws itself (1.4 s), fills, the name rises, then the whole layer
+   fades to the film. The hero text and bar rise in after it, one after another. */
+@media (prefers-reduced-motion: no-preference) {
+  .logo-reveal {
+    animation: logo-out 0.7s cubic-bezier(0.2, 0.7, 0.1, 1) 2.1s both;
+  }
+
+  .logo-reveal path {
+    fill: currentColor;
+    fill-opacity: 0;
+    stroke: currentColor;
+    stroke-width: 1.2;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation:
+      logo-draw 1.4s cubic-bezier(0.6, 0, 0.2, 1) 0.2s forwards,
+      logo-fill 0.6s ease 1.4s forwards;
+  }
+
+  .logo-reveal-name {
+    animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.1, 1) 1.3s both;
+  }
+
+  .hero-in > * {
+    animation: rise 1s cubic-bezier(0.2, 0.7, 0.1, 1) 2.3s both;
+  }
+
+  .hero-in > :nth-child(2) {
+    animation-delay: 2.42s;
+  }
+
+  .hero-in > :nth-child(3) {
+    animation-delay: 2.54s;
+  }
+
+  .hero-in > :nth-child(4) {
+    animation-delay: 2.66s;
+  }
+}
+
+@keyframes logo-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes logo-fill {
+  to {
+    fill-opacity: 1;
+  }
+}
+
+@keyframes logo-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .logo-reveal {
+    display: none;
+  }
+
   :is(.button-gold, .button-ghost, .button-ink)::before {
     transition: none;
   }

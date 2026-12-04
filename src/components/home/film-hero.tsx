@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
+import { logoPath } from "@/components/logo";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { FILM_STOPS, filmStill, filmVideo } from "@/lib/film";
 
@@ -90,7 +91,7 @@ export function FilmHero({ text, place, explore, story }: FilmHeroProps) {
       {/* On wide screens the text sits on the left, so that side is shaded too. */}
       <div className="absolute inset-0 max-lg:hidden bg-[linear-gradient(90deg,rgb(12_14_19/0.6)_0,transparent_45%)] rtl:bg-[linear-gradient(270deg,rgb(12_14_19/0.6)_0,transparent_45%)]" aria-hidden="true" />
 
-      <div className="wide absolute inset-x-0 bottom-14 pb-10 lg:bottom-19 lg:pb-16">
+      <div className="hero-in wide absolute inset-x-0 bottom-14 pb-10 lg:bottom-19 lg:pb-16">
         <p className="eyebrow text-gold">{text.brand}</p>
         <h1 className="title-1 mt-5 max-w-xl">
           <span className="block">{text.titleStart}</span>{" "}
@@ -104,7 +105,7 @@ export function FilmHero({ text, place, explore, story }: FilmHeroProps) {
       </div>
 
       {/* The bar along the bottom: who, where, what now. */}
-      <div className="label absolute inset-x-0 bottom-0 border-t border-gold/35 bg-night/50">
+      <div className="hero-in label absolute inset-x-0 bottom-0 border-t border-gold/35 bg-night/50">
         <div className="wide grid h-14 grid-cols-2 items-center lg:h-19 lg:grid-cols-3">
           <p className="flex gap-3.5">
             <span className="text-gold">{text.since}</span>
@@ -119,6 +120,18 @@ export function FilmHero({ text, place, explore, story }: FilmHeroProps) {
             <span className="text-gold">{text.scroll}</span>
           </p>
         </div>
+      </div>
+
+      {/* The opening: a gold line draws the Kaakour mark, it fills, the name appears, then it lifts
+          away to the film. CSS only, so it starts with the first paint; skipped for reduced motion. */}
+      <div className="logo-reveal pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center bg-night text-gold" aria-hidden="true">
+        <svg viewBox="117 53 126 194" className="h-28 w-auto lg:h-36">
+          <path d={logoPath} pathLength={1} fillRule="evenodd" />
+        </svg>
+        <span className="logo-reveal-name mt-6 flex flex-col items-center leading-none text-cream" dir="ltr">
+          <span className="text-2xl font-semibold">Kaakour</span>
+          <span className="mt-1.5 text-[0.625rem] tracking-[0.34em]">DEVELOPMENT</span>
+        </span>
       </div>
     </section>
   );

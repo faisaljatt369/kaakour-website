@@ -9,6 +9,7 @@ import { FilmHero } from "@/components/home/film-hero";
 import { FactsStrip } from "@/components/project/facts-strip";
 import { FloorExplorer } from "@/components/project/floor-explorer";
 import { Visit } from "@/components/visit";
+import { site } from "@/config/site";
 import { images, renders } from "@/content/images";
 import { findProject } from "@/content/projects";
 import { hasLocale } from "@/i18n/config";
@@ -107,7 +108,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
       <FactsStrip items={dict.facts.items.slice(0, 6)} eyebrow={dict.facts.eyebrow} image={renders.balcony} />
       <FloorExplorer text={dict.explorer} />
-      <DiaryStrip text={dict.diary} lang={lang} href={`${orosHref}#diary`} />
+      <DiaryStrip text={dict.diary} lang={lang} link={{ href: site.instagram, label: dict.footer.follow }} />
       <Visit text={dict.visit} book={book} />
     </>
   );

@@ -72,14 +72,10 @@ export const en = {
     eyebrow: "Construction diary",
     title: "Follow OROS as it rises",
     intro: "Real photos from the site in Baassir, newest first.",
-    all: "All site updates",
     see: "See the construction diary",
     days: {
       walls: {
-        alts: ["Formwork for the walls", "The site and the sea", "Pouring into the wall formwork", "Guiding the concrete pump"],
-      },
-      slab: {
-        alts: ["Concrete over the steel mesh", "Spreading the concrete", "The pump above the steel mesh", "The pump over the hillside", "The plot, with the sea behind"],
+        alts: ["Tying the steel inside the wall formwork", "Building the wall formwork", "The site and the sea"],
       },
     },
   },
@@ -157,7 +153,7 @@ export const en = {
     filmTitle: "From a line to a landmark",
     filmText: "Our opening film builds the Kaakour logo in five stages, the way every building is built.",
     teamTitle: "On site, every stage",
-    teamText: "Photos from the OROS site in Baassir: formwork for the walls on 30 November 2026, and the foundation slab on 11 November 2026.",
+    teamText: "Photos from the OROS site in Baassir on 30 November 2026, as our team builds the wall formwork.",
   },
   contact: {
     eyebrow: "Visit us",

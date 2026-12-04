@@ -8,15 +8,9 @@ import rSunset from "../assets/kostya/sea-sunset.jpg";
 import rView from "../assets/kostya/sea-view.jpg";
 import rSideDay from "../assets/kostya/side-day.jpg";
 import rSideNight from "../assets/kostya/side-night.jpg";
-import site0579 from "../assets/site/site-0579.jpg";
-import site0584 from "../assets/site/site-0584.jpg";
 import site0588 from "../assets/site/site-0588.jpg";
-import site0594 from "../assets/site/site-0594.jpg";
-import site9707 from "../assets/site/site-9707.jpg";
-import site9709 from "../assets/site/site-9709.jpg";
-import site9715 from "../assets/site/site-9715.jpg";
-import site9727 from "../assets/site/site-9727.jpg";
-import site9736 from "../assets/site/site-9736.jpg";
+import site0590 from "../assets/site/site-0590.jpg";
+import site0609 from "../assets/site/site-0609.jpg";
 import wideBuild from "../assets/site/wide-build.jpg";
 import wideView from "../assets/site/wide-view.jpg";
 
@@ -36,16 +30,12 @@ export const renders = {
   detail: rDetail,
 };
 
-// Real photos of the OROS site, newest first. Dates come from the camera.
+// Real photos of the OROS site: only the three Kaakour posted on Instagram (Dec 2026), so the site shows
+// a few strong pictures rather than many, as Muhammad asked. Dates come from the camera.
 export const diary = [
   {
     date: "2026-11-30",
     key: "walls",
-    photos: [site0594, site0588, site0579, site0584],
-  },
-  {
-    date: "2026-11-11",
-    key: "slab",
-    photos: [site9727, site9736, site9715, site9707, site9709],
+    photos: [site0590, site0609, site0588],
   },
 ] as const;
