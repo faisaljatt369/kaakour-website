@@ -26,20 +26,12 @@ const EASE = 0.24;
 // so many run side by side (one HTTP/2 connection carries them all).
 const LANES = 16;
 
-// Frames load coarse to fine (every 16th, then every 8th, ...), so the whole film can be scrubbed
-// early at low detail and fills in while the visitor watches the first stage.
+// Every 16th frame loads first, so the whole film can be scrubbed at once at low detail; then the
+// rest load from the start, staying ahead of a visitor who scrolls forward.
 function loadOrder(count: number): number[] {
-  const order: number[] = [];
-  const seen = new Set<number>();
-  for (const step of [16, 8, 4, 2, 1]) {
-    for (let index = 0; index < count; index += step) {
-      if (!seen.has(index)) {
-        seen.add(index);
-        order.push(index);
-      }
-    }
-  }
-  return order;
+  const rough = Array.from({ length: Math.ceil(count / 16) }, (_, index) => index * 16);
+  const rest = Array.from({ length: count }, (_, index) => index).filter((index) => index % 16 !== 0);
+  return [...rough, ...rest];
 }
 
 function stageAt(progress: number): number {
