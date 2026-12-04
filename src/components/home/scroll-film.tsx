@@ -20,15 +20,18 @@ const STAGE_STARTS = FILM_STOPS.slice(0, -1).map((stop) => stop / FILM_END);
 // The last part of the scroll holds the finished logo while the headline rises in.
 const FILM_SHARE = 0.9;
 // How far the shown frame moves toward the scroll position on each screen refresh. Lower is
-// smoother but lags more; this keeps a trackpad flick soft without feeling slow.
-const EASE = 0.16;
+// smoother but trails the scroll; this softens a mouse wheel's steps and still feels direct.
+const EASE = 0.24;
+// Downloads at a time. Each frame request on GitHub Pages takes about a third of a second to start,
+// so many run side by side (one HTTP/2 connection carries them all).
+const LANES = 16;
 
-// Frames load coarse to fine (every 32nd, then every 16th, ...), so the whole film can be scrubbed
+// Frames load coarse to fine (every 16th, then every 8th, ...), so the whole film can be scrubbed
 // early at low detail and fills in while the visitor watches the first stage.
 function loadOrder(count: number): number[] {
   const order: number[] = [];
   const seen = new Set<number>();
-  for (const step of [32, 16, 8, 4, 2, 1]) {
+  for (const step of [16, 8, 4, 2, 1]) {
     for (let index = 0; index < count; index += step) {
       if (!seen.has(index)) {
         seen.add(index);
@@ -165,30 +168,37 @@ export function ScrollFilm({ text, explore, story }: ScrollFilmProps) {
       draw(Math.round(shown));
     });
 
-    // Six downloads at a time, in the coarse-to-fine order.
+    // Downloads in the coarse-to-fine order. The next download starts as soon as a file arrives;
+    // decoding happens beside it, so a lane never waits on the decoder.
     const queue = loadOrder(count);
-    const next = async (): Promise<void> => {
+    const next = (): void => {
       const index = queue.shift();
       if (index === undefined || cancelled) return;
       const image = new Image();
+      // After the rough first pass, frames give way to the pictures further down the page.
+      if (index % 16 !== 0) image.fetchPriority = "low";
+      image.onload = () => {
+        next();
+        image
+          .decode()
+          .then(() => {
+            if (cancelled) return;
+            frames[index] = image;
+            // A closer frame arrived than the one on screen: show it.
+            if (nearest(Math.round(shown)) === image) draw(Math.round(shown));
+          })
+          // A frame that fails is skipped; its neighbours stand in for it.
+          .catch(() => undefined);
+      };
+      image.onerror = () => next();
       image.src = scrollFrame(index, portrait);
-      try {
-        await image.decode();
-        if (cancelled) return;
-        frames[index] = image;
-        // A closer frame arrived than the one on screen: show it.
-        if (nearest(Math.round(shown)) === image) draw(Math.round(shown));
-      } catch {
-        // A frame that fails is skipped; its neighbours stand in for it.
-      }
-      return next();
     };
 
     fit();
     shown = Math.min(progressNow() / FILM_SHARE, 1) * (count - 1);
     resize.observe(canvas);
     observer.observe(section);
-    for (let lane = 0; lane < 6; lane += 1) void next();
+    for (let lane = 0; lane < LANES; lane += 1) next();
 
     return () => {
       cancelled = true;
