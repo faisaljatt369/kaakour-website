@@ -19,9 +19,9 @@ const FILM_END = FILM_STOPS[LAST_STAGE];
 const STAGE_STARTS = FILM_STOPS.slice(0, -1).map((stop) => stop / FILM_END);
 // The last part of the scroll holds the finished logo while the headline rises in.
 const FILM_SHARE = 0.9;
-// How far the shown frame moves toward the scroll position on each screen refresh. Lower is
-// smoother but trails the scroll; this softens a mouse wheel's steps and still feels direct.
-const EASE = 0.24;
+// How far the shown frame moves toward the scroll position on each screen refresh. The page scroll
+// is already smoothed (Lenis on desktop, the phone's own on touch), so this only takes the edge off.
+const EASE = 0.35;
 // Downloads at a time. Each frame request on GitHub Pages takes about a third of a second to start,
 // so many run side by side (one HTTP/2 connection carries them all).
 const LANES = 16;
@@ -75,7 +75,8 @@ export function ScrollFilm({ text, explore, story }: ScrollFilmProps) {
     const frames: (HTMLImageElement | undefined)[] = new Array(count);
     let cancelled = false;
     let shown = 0;
-    let drawn: HTMLImageElement | undefined;
+    // What is on the canvas now, so an unchanged picture is not drawn again.
+    let drawn = "";
     let running = false;
     let raf = 0;
     let lastStage = -1;
@@ -86,7 +87,7 @@ export function ScrollFilm({ text, explore, story }: ScrollFilmProps) {
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(canvas.clientWidth * ratio);
       canvas.height = Math.round(canvas.clientHeight * ratio);
-      drawn = undefined;
+      drawn = "";
     };
 
     // The nearest frame that has arrived, so scrubbing never shows a blank canvas.
@@ -100,15 +101,35 @@ export function ScrollFilm({ text, explore, story }: ScrollFilmProps) {
       return undefined;
     };
 
-    const draw = (index: number) => {
-      const image = nearest(index);
-      if (!image || image === drawn) return;
-      // Cover the canvas, cropping the sides or top like object-fit: cover.
+    // Covers the canvas, cropping the sides or top like object-fit: cover.
+    const paint = (image: HTMLImageElement, opacity: number) => {
       const scale = Math.max(canvas.width / image.naturalWidth, canvas.height / image.naturalHeight);
       const width = image.naturalWidth * scale;
       const height = image.naturalHeight * scale;
+      context.globalAlpha = opacity;
       context.drawImage(image, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
-      drawn = image;
+      context.globalAlpha = 1;
+    };
+
+    // The film has 8 frames a second, so between two frames the next one fades in over the last:
+    // scrolling slowly then flows instead of stepping from frame to frame.
+    const draw = (position: number) => {
+      const lower = Math.floor(position);
+      const mix = Math.round((position - lower) * 16) / 16;
+      const from = frames[lower];
+      const to = frames[lower + 1];
+      if (from && to && mix > 0) {
+        const key = `${lower}+${mix}`;
+        if (key === drawn) return;
+        paint(from, 1);
+        paint(to, mix);
+        drawn = key;
+        return;
+      }
+      const image = nearest(Math.round(position));
+      if (!image || image.src === drawn) return;
+      paint(image, 1);
+      drawn = image.src;
     };
 
     const progressNow = () => {
@@ -121,8 +142,8 @@ export function ScrollFilm({ text, explore, story }: ScrollFilmProps) {
       const progress = progressNow();
       const target = Math.min(progress / FILM_SHARE, 1) * (count - 1);
       shown += (target - shown) * EASE;
-      if (Math.abs(target - shown) < 0.05) shown = target;
-      draw(Math.round(shown));
+      if (Math.abs(target - shown) < 0.01) shown = target;
+      draw(shown);
 
       // The bars and the hint move every frame, so they are set directly instead of through React.
       const filmProgress = shown / (count - 1);
@@ -157,7 +178,7 @@ export function ScrollFilm({ text, explore, story }: ScrollFilmProps) {
 
     const resize = new ResizeObserver(() => {
       fit();
-      draw(Math.round(shown));
+      draw(shown);
     });
 
     // Downloads in the coarse-to-fine order. The next download starts as soon as a file arrives;
@@ -176,8 +197,11 @@ export function ScrollFilm({ text, explore, story }: ScrollFilmProps) {
           .then(() => {
             if (cancelled) return;
             frames[index] = image;
-            // A closer frame arrived than the one on screen: show it.
-            if (nearest(Math.round(shown)) === image) draw(Math.round(shown));
+            // A frame on or next to the one on screen arrived: draw again with it.
+            if (Math.abs(index - shown) < 2 || nearest(Math.round(shown)) === image) {
+              drawn = "";
+              draw(shown);
+            }
           })
           // A frame that fails is skipped; its neighbours stand in for it.
           .catch(() => undefined);

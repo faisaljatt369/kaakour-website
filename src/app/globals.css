@@ -641,3 +641,16 @@ main .motion-test :is(.title-1, .title-hero, .reveal) {
     transform-origin: bottom;
   }
 }
+
+/* Test page parallax (parallax.tsx): large pictures sit 12% larger than their frame so they can move
+   against the scroll; the CSS scroll timeline version is switched off there. */
+.has-parallax .motion-test .drift {
+  animation: none;
+  scale: 1.12;
+  will-change: translate;
+}
+
+/* While the menu is open, the page behind it stays still. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}

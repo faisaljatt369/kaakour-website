@@ -10,7 +10,9 @@ import { DiaryStrip } from "@/components/home/diary-strip";
 import { ScrollFilm } from "@/components/home/scroll-film";
 import { FactsStrip } from "@/components/project/facts-strip";
 import { FloorExplorer } from "@/components/project/floor-explorer";
+import { Parallax } from "@/components/parallax";
 import { RevealOnScroll } from "@/components/reveal-on-scroll";
+import { SmoothScroll } from "@/components/smooth-scroll";
 import { Visit } from "@/components/visit";
 import { site } from "@/config/site";
 import { images, renders } from "@/content/images";
@@ -117,6 +119,8 @@ export default async function MotionTestPage({ params }: PageProps<"/[lang]/test
       <DiaryStrip text={dict.diary} lang={lang} link={{ href: site.instagram, label: dict.footer.follow }} />
       <Visit text={dict.visit} book={book} />
       <RevealOnScroll />
+      <Parallax />
+      <SmoothScroll />
     </div>
   );
 }
