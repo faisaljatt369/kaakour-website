@@ -14,7 +14,7 @@ export const filmVideo = (portrait: boolean): string =>
 export const filmStill = (stage: number, portrait: boolean): string =>
   `${FILM_FOLDER}/${portrait ? "mobile" : "desktop"}-${stage}.webp`;
 
-// The same film cut into still frames for the scroll-driven opening on the homepage: 8 a second at
+// The same film cut into still frames for the scroll-driven opening (/home-v2): 8 a second at
 // 1920 x 1080 for wide screens (12 MB) and at 810 x 1440 from the 9:16 film for upright screens
 // (11 MB). Kostya's camera moves slowly, and frames blend into each other, so 8 a second is smooth.
 export const SCROLL_FRAMES = { wide: 208, upright: 217 } as const;
