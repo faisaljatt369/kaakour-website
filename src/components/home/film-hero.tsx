@@ -14,10 +14,12 @@ type FilmHeroProps = {
   story: { href: string; label: string };
 };
 
-type State = "playing" | "paused" | "ended";
-
 const LAST = FILM_STOPS.length - 1;
 const FILM_END = FILM_STOPS[LAST];
+// Kostya's film opens on about two seconds of black; each repeat starts where the blueprint shows.
+const LOOP_FROM = { wide: 1.9, upright: 1.4 };
+// Seconds before the end when the picture fades to night, so the repeat is a soft cut.
+const FADE = 0.7;
 
 // The stage of the film at a point in time; the phone film runs a little longer, so time is taken
 // as a share of the whole film.
@@ -43,16 +45,15 @@ function Words({ line, from }: { line: string; from: number }) {
   ));
 }
 
-// Plays once, then the video is removed and its last frame stays as a picture: a video on the
-// page, even a finished one, makes the browser draw everything at the video's frame rate.
+// The film repeats for as long as the hero is on screen, with a short fade through night between
+// the finished logo and the blueprint. It pauses while the visitor is further down the page, so the
+// rest of the site stays smooth and phones save battery, and carries on when they scroll back.
 export function FilmHero({ text, place, explore, story }: FilmHeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [state, setState] = useState<State>("paused");
   const [stage, setStage] = useState(0);
-  const ended = state === "ended";
+  const [fading, setFading] = useState(false);
 
-  // Starts the film when the page opens.
   useEffect(() => {
     const section = sectionRef.current;
     const video = videoRef.current;
@@ -64,33 +65,44 @@ export function FilmHero({ text, place, explore, story }: FilmHeroProps) {
     // Set here and not in the markup, so a phone never downloads the desktop film. Upright screens get
     // Kostya's 9:16 version, which keeps the whole building in frame.
     const portrait = window.matchMedia("(orientation: portrait)").matches;
+    const loopFrom = portrait ? LOOP_FROM.upright : LOOP_FROM.wide;
     video.src = filmVideo(portrait);
-    // Low-power mode can refuse to play; the first picture stays.
-    video.play().catch(() => setState((current) => (current === "ended" ? current : "paused")));
 
-    // Once the visitor has scrolled past, the film counts as seen.
+    let onScreen = true;
+    // Low-power mode can refuse to play; the first picture stays.
+    const play = () => void video.play().catch(() => undefined);
+    play();
+
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) return;
-      setState("ended");
+      onScreen = entry.isIntersecting;
+      if (onScreen) play();
+      else video.pause();
     });
     observer.observe(section);
 
-    // Fetched ahead, so swapping the video for its last frame does not flash.
-    new Image().src = filmStill(LAST, portrait);
+    const onTime = () => {
+      if (video.duration && video.currentTime > video.duration - FADE) setFading(true);
+    };
+    const onEnded = () => {
+      video.currentTime = loopFrom;
+      setFading(false);
+      if (onScreen) play();
+    };
+    video.addEventListener("timeupdate", onTime);
+    video.addEventListener("ended", onEnded);
 
     return () => {
       observer.disconnect();
-      // Frees the decoder; removing the element alone does not.
+      video.removeEventListener("timeupdate", onTime);
+      video.removeEventListener("ended", onEnded);
+      // Frees the decoder.
       video.pause();
       video.removeAttribute("src");
       video.load();
     };
-  }, [ended]);
+  }, []);
 
-  const picture = ended ? LAST : 0;
   const firstLine = text.titleStart.split(" ").length;
-  // The stage name beside the buttons follows the film, and shows the finished logo once it ends.
-  const shownStage = ended ? LAST - 1 : stage;
 
   return (
     <section ref={sectionRef} aria-label={text.label} className="relative h-[calc(100svh-4.5rem)] min-h-130 w-full overflow-hidden bg-night text-cream lg:h-svh">
@@ -100,27 +112,27 @@ export function FilmHero({ text, place, explore, story }: FilmHeroProps) {
         <picture>
           <source media="(prefers-reduced-motion: reduce) and (orientation: portrait)" srcSet={filmStill(LAST, true)} />
           <source media="(prefers-reduced-motion: reduce)" srcSet={filmStill(LAST, false)} />
-          <source media="(orientation: portrait)" srcSet={filmStill(picture, true)} />
-          <img src={filmStill(picture, false)} alt="" fetchPriority="high" className="absolute inset-0 size-full object-cover" />
+          <source media="(orientation: portrait)" srcSet={filmStill(0, true)} />
+          <img src={filmStill(0, false)} alt="" fetchPriority="high" className="absolute inset-0 size-full object-cover" />
         </picture>
-        {ended ? null : (
-          <video
-            ref={videoRef}
-            muted
-            playsInline
-            preload="auto"
-            aria-hidden="true"
-            tabIndex={-1}
-            onPlay={() => setState("playing")}
-            onPause={(event) => setState(event.currentTarget.ended ? "ended" : "paused")}
-            onEnded={() => setState("ended")}
-            onTimeUpdate={(event) => {
-              const next = stageAt(event.currentTarget.currentTime, event.currentTarget.duration);
-              setStage((current) => (current === next ? current : next));
-            }}
-            className="absolute inset-0 size-full object-cover"
-          />
-        )}
+        <video
+          ref={videoRef}
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          tabIndex={-1}
+          onTimeUpdate={(event) => {
+            const next = stageAt(event.currentTarget.currentTime, event.currentTarget.duration);
+            setStage((current) => (current === next ? current : next));
+          }}
+          className="absolute inset-0 size-full object-cover"
+        />
+        {/* Night fades in over the last moment of the film and out again as it starts over. */}
+        <div
+          className={`absolute inset-0 bg-night transition-opacity ${fading ? "opacity-100 duration-700" : "opacity-0 duration-1000"}`}
+          aria-hidden="true"
+        />
       </div>
       {/* Dark at the top for the menu and at the bottom for the text; the building stays clear. */}
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(12_14_19/0.62)_0,transparent_22%,transparent_50%,rgb(12_14_19/0.92)_100%)]" aria-hidden="true" />
@@ -153,8 +165,8 @@ export function FilmHero({ text, place, explore, story }: FilmHeroProps) {
 
       {/* The stage of the film on screen, beside the buttons on wide screens. A new key replays the rise. */}
       <p className="hero-stage label absolute end-(--gutter) bottom-19 flex items-baseline gap-3 pb-16 text-cream/70 max-lg:hidden" aria-hidden="true">
-        <bdi dir="ltr" className="text-gold">{String(shownStage + 1).padStart(2, "0")} / {String(LAST).padStart(2, "0")}</bdi>
-        <span key={shownStage} className="stage-name inline-block w-24 text-cream">{text.stages[shownStage].name}</span>
+        <bdi dir="ltr" className="text-gold">{String(stage + 1).padStart(2, "0")} / {String(LAST).padStart(2, "0")}</bdi>
+        <span key={stage} className="stage-name inline-block w-24 text-cream">{text.stages[stage].name}</span>
       </p>
 
       {/* The bar along the bottom, in frosted glass: who, where, what now. */}
@@ -166,7 +178,8 @@ export function FilmHero({ text, place, explore, story }: FilmHeroProps) {
           </p>
           <p className="flex justify-end gap-3.5 lg:justify-start lg:border-s lg:border-cream/15 lg:ps-10">
             <span className="text-gold max-lg:hidden">OROS</span>
-            <span className="text-cream/75">{place}</span>
+            <span className="text-cream/75 max-lg:hidden">{place}</span>
+            <span className="text-cream/75 lg:hidden">{text.country}</span>
           </p>
           <p className="flex items-center justify-between border-s border-cream/15 ps-10 max-lg:hidden">
             <span className="text-cream/75">{text.now}</span>
