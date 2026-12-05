@@ -1,13 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ViewTransition } from "react";
 
 import { Arrow } from "@/components/arrow";
 import { Band } from "@/components/band";
-import { CountUp } from "@/components/count-up";
 import { DiaryStrip } from "@/components/home/diary-strip";
-import { FilmHero } from "@/components/home/film-hero";
+import { ScrollFilm } from "@/components/home/scroll-film";
 import { FactsStrip } from "@/components/project/facts-strip";
 import { FloorExplorer } from "@/components/project/floor-explorer";
 import { Visit } from "@/components/visit";
@@ -16,18 +14,16 @@ import { images, renders } from "@/content/images";
 import { findProject } from "@/content/projects";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { filmStill } from "@/lib/film";
 
-// The steel stage of the opening film, behind "who we are".
-const STEEL_STAGE = 3;
-
-// Direction A, "Chapters": every section is a full-width scene with its text on the picture.
+// The homepage (from 5 Dec): Kostya's opening film moved by the scroll, telling the company story
+// (so there is no separate "About Kaakour" section), then full-width scenes for the rest. The first
+// version, with the film playing by itself, is kept at /home-v1.
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
 
   const dict = await getDictionary(lang);
-  const { film, statement, built, projects } = dict.home;
+  const { film, built, projects } = dict.home;
   const oros = findProject("oros");
   if (!oros) notFound();
 
@@ -35,42 +31,12 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const book = { href: `/${lang}/contact#book`, label: dict.nav.bookVisit };
 
   return (
-    <ViewTransition enter="page-enter" exit="page-exit">
-      <FilmHero
+    <>
+      <ScrollFilm
         text={film}
-        place={oros.location[lang]}
         explore={{ href: orosHref, label: projects.explore }}
         story={{ href: `/${lang}/story`, label: dict.nav.story }}
       />
-
-      {/* Who we are: over the steel stage of the film, with the three facts in a bar below. */}
-      <section aria-labelledby="statement-title" className="relative overflow-hidden bg-night text-cream">
-        <picture>
-          <source media="(orientation: portrait)" srcSet={filmStill(STEEL_STAGE, true)} />
-          <img src={filmStill(STEEL_STAGE, false)} alt="" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover object-[70%_center]" />
-        </picture>
-        <div className="absolute inset-0 max-lg:bg-night/85 lg:bg-[linear-gradient(90deg,rgb(12_14_19/0.95)_0,rgb(12_14_19/0.82)_45%,rgb(12_14_19/0.35)_100%)] rtl:lg:bg-[linear-gradient(270deg,rgb(12_14_19/0.95)_0,rgb(12_14_19/0.82)_45%,rgb(12_14_19/0.35)_100%)]" aria-hidden="true" />
-        <div className="wide relative pt-18 lg:pt-30">
-          <div className="max-w-2xl">
-            <p className="eyebrow text-gold">{statement.eyebrow}</p>
-            <h2 id="statement-title" className="title-1 mt-5">{statement.title}</h2>
-            <p className="mt-5 text-cream/80">{statement.text}</p>
-            <Link href={`/${lang}/story`} className="button-ghost mt-8 max-sm:w-full">{dict.nav.story}</Link>
-          </div>
-        </div>
-        <dl className="relative mt-12 border-t border-gold/35 bg-night/55 lg:mt-20">
-          <div className="wide grid grid-cols-3">
-            {statement.stats.map((stat) => (
-              <div key={stat.value} className="flex flex-col-reverse gap-2 py-6 not-first:border-s not-first:border-gold/25 not-first:ps-3 lg:py-9 lg:not-first:ps-10">
-                <dt className="text-xs leading-snug text-cream/75 lg:text-sm">{stat.caption}</dt>
-                <dd className="font-serif text-[1.75rem] leading-none text-gold lg:text-[2.5rem]">
-                  <bdi dir="ltr"><CountUp value={stat.value} /></bdi>
-                </dd>
-              </div>
-            ))}
-          </div>
-        </dl>
-      </section>
 
       <Band image={images.wideBuild} alt={built.imageAlt} clip="build" height="medium" caption={built.caption}>
         <div className="flex w-full flex-wrap items-end justify-between gap-8 self-stretch">
@@ -112,6 +78,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <FloorExplorer text={dict.explorer} />
       <DiaryStrip text={dict.diary} lang={lang} link={{ href: site.instagram, label: dict.footer.follow }} />
       <Visit text={dict.visit} book={book} />
-    </ViewTransition>
+    </>
   );
 }

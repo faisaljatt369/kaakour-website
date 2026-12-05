@@ -36,7 +36,7 @@ export const en = {
       years: "25+ years of building",
       now: "Under construction now",
       scroll: "Scroll",
-      // The scroll film on the test page tells the company story while the logo is built; the
+      // The scroll film on the homepage tells the company story while the logo is built; the
       // fifth stage brings in the headline. Facts only: since 1999, 25+ years, OROS.
       chapters: [
         { label: "Kaakour Development", title: "A builder first. A developer for the long term.", text: "Kaakour Development grows out of Kaakour Construction." },
