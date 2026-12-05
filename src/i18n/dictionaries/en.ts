@@ -36,6 +36,8 @@ export const en = {
       years: "25+ years of building",
       now: "Under construction now",
       scroll: "Scroll",
+      // Runs up the edge of the opening film on wide screens.
+      edge: "Kaakour Construction since 1999",
       // The scroll film (/home-v2) tells the company story while the logo is built; the
       // fifth stage brings in the headline. Facts only: since 1999, 25+ years, OROS.
       chapters: [
