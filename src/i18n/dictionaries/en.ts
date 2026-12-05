@@ -44,7 +44,7 @@ export const en = {
         { label: "Kaakour Development", title: "A builder first. A developer for the long term.", text: "Kaakour Development grows out of Kaakour Construction." },
         { label: "Since 1999", title: "1999", text: "Kaakour Construction starts building in Lebanon. Every Kaakour development stands on that experience." },
         { label: "Experience", title: "25+", text: "Years of construction in Lebanon, now put into developing our own projects." },
-        { label: "Under construction now", title: "OROS", text: "Our first development: residential apartments with a sea view in Baassir, Chouf." },
+        { label: "Under construction now", title: "OROS", text: "Residential apartments with a sea view in Baassir, Chouf." },
       ],
       stages: [
         { name: "Blueprint", line: "Every Kaakour development begins as a precise drawing." },
@@ -61,7 +61,7 @@ export const en = {
       stats: [
         { value: "1999", caption: "Kaakour Construction starts building" },
         { value: "25+", caption: "Years of construction in Lebanon" },
-        { value: "OROS", caption: "First Kaakour Development project" },
+        { value: "OROS", caption: "Under construction now in Baassir" },
       ],
     },
     built: {
@@ -157,13 +157,14 @@ export const en = {
     chapters: [
       { year: "1999", title: "Kaakour Construction", text: "Our story starts on building sites. Kaakour Construction begins working in Lebanon, and that experience is behind everything we do today." },
       { year: "25+", title: "Years of building", text: "More than a quarter of a century of construction teaches what drawings do not show: how a building is really put together." },
-      { year: "2026", title: "Kaakour Development", text: "We build our own projects. OROS in Baassir is the first, and it is already under construction." },
+      { year: "2026", title: "Kaakour Development", text: "We develop our own projects. OROS in Baassir is under construction now." },
     ],
     filmEyebrow: "The opening film",
     filmTitle: "From a line to a landmark",
     filmText: "Our opening film builds the Kaakour logo in five stages, the way every building is built.",
     teamTitle: "On site, every stage",
-    teamText: "Photos from the OROS site in Baassir on 30 November 2026, as our team builds the wall formwork.",
+    teamText: "Our team on the OROS site in Baassir, from the foundation slab on 11 November to the wall formwork on 30 November 2026.",
+    teamAlts: ["A Kaakour team member at the wall formwork", "The concrete pump over the foundation slab", "The foundation walls of OROS from above"],
   },
   contact: {
     eyebrow: "Visit us",
@@ -171,6 +172,7 @@ export const en = {
     sales: "Sales",
     intro: "Call one of the sales numbers to ask about an apartment or arrange a visit to the site in Baassir.",
     siteLabel: "The site",
+    siteAlt: "The OROS site in Baassir from above, with the water tower and the sea",
     map: "Open Baassir in Google Maps",
     follow: "Follow us",
     bookText: "Call either number to choose a day and time. Our team confirms every visit by phone.",

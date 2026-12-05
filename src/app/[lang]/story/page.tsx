@@ -8,7 +8,7 @@ import { Arrow } from "@/components/arrow";
 import { CountUp } from "@/components/count-up";
 import { PageHero } from "@/components/page-hero";
 import { Visit } from "@/components/visit";
-import { diary, renders } from "@/content/images";
+import { renders, team } from "@/content/images";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { filmStill } from "@/lib/film";
@@ -29,9 +29,8 @@ export default async function StoryPage({ params }: PageProps<"/[lang]/story">) 
   const dict = await getDictionary(lang);
   const { story } = dict;
   const orosHref = `/${lang}/developments/oros`;
-  // The three real site photos the site uses.
-  const [walls] = diary;
-  const photos = walls.photos.map((photo, index) => ({ photo, alt: dict.diary.days.walls.alts[index] }));
+  // Three real photos of the team at work, different from the construction diary.
+  const photos = team.map((photo, index) => ({ photo, alt: story.teamAlts[index] }));
 
   return (
     <ViewTransition enter="page-enter" exit="page-exit">
@@ -103,7 +102,7 @@ export default async function StoryPage({ params }: PageProps<"/[lang]/story">) 
         </div>
       </section>
 
-      {/* OROS, the first development. */}
+      {/* OROS, under construction now. */}
       <div className="h-25 bg-night max-lg:hidden" aria-hidden="true" />
       <section aria-labelledby="oros-title" className="wipe relative h-[36rem] overflow-hidden bg-night text-cream lg:h-160">
         <div className="drift absolute inset-0">

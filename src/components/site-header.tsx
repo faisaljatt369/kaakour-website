@@ -54,9 +54,18 @@ export function SiteHeader({ lang, dict }: SiteHeaderProps) {
         </Link>
 
         <div className="flex items-center justify-end gap-6 text-[0.9375rem]">
-          <a href={site.phones[0].href} dir="ltr" className="nav-link max-xl:hidden">
-            {site.phones[0].display}
-          </a>
+          {/* Both sales numbers, stacked beside a small "Sales" label and a thin gold rule. */}
+          <div className="flex items-center gap-3.5 max-xl:hidden">
+            <span className="label text-gold">{dict.contact.sales}</span>
+            <span className="h-8 w-px bg-gold/50" aria-hidden="true" />
+            <span className="flex flex-col">
+              {site.phones.map((phone) => (
+                <a key={phone.href} href={phone.href} dir="ltr" className="header-phone">
+                  {phone.display}
+                </a>
+              ))}
+            </span>
+          </div>
           {/* The switch reads the current address in the browser, so it renders inside Suspense. */}
           <Suspense fallback={null}>
             <LanguageSwitch

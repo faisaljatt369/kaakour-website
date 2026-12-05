@@ -220,6 +220,21 @@
   }
 
   /* Header links: a thin gold line grows under the link on hover and stays on the current page. */
+  /* The two sales numbers in the header, one above the other. */
+  .header-phone {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.08em;
+    line-height: 1.45;
+    transition: color 0.2s;
+  }
+
+  .header-phone:hover,
+  .header-phone:focus-visible {
+    color: var(--color-gold);
+  }
+
   .nav-link {
     position: relative;
     display: inline-flex;
