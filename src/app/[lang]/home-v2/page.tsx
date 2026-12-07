@@ -53,10 +53,10 @@ export default async function HomeV2Page({ params }: PageProps<"/[lang]/home-v2"
       </Band>
 
       {/* Our developments: a heading, then one full-width scene per project. */}
-      <section aria-labelledby="developments-title" className="bg-night text-cream">
+      <section id="developments" aria-labelledby="developments-title" className="bg-night text-cream">
         <div className="wide flex flex-wrap items-end justify-between gap-6 pt-18 pb-8 lg:pt-28 lg:pb-14">
           <div>
-            <p className="eyebrow text-gold">{dict.developments.eyebrow}</p>
+            <p className="eyebrow text-gold">{dict.home.film.brand}</p>
             <h2 id="developments-title" className="title-1 mt-5">{projects.title}</h2>
           </div>
           <p className="max-w-xs text-[0.9375rem] text-cream/75">{projects.intro}</p>
@@ -68,7 +68,7 @@ export default async function HomeV2Page({ params }: PageProps<"/[lang]/home-v2"
           <div className="absolute inset-0 bg-[linear-gradient(0deg,rgb(12_14_19/0.95)_0,rgb(12_14_19/0.5)_36%,transparent_62%)] lg:bg-[linear-gradient(90deg,rgb(12_14_19/0.82)_0,rgb(12_14_19/0.45)_38%,transparent_62%)] rtl:lg:bg-[linear-gradient(270deg,rgb(12_14_19/0.82)_0,rgb(12_14_19/0.45)_38%,transparent_62%)]" aria-hidden="true" />
           <div className="wide absolute inset-x-0 bottom-0 pb-8 lg:pb-18">
             <p className="label inline-flex h-7.5 items-center border border-gold bg-night/50 px-3.5 text-gold">{dict.developments.underConstruction}</p>
-            <h3 className="title-hero mt-5 tracking-[0.04em]">{oros.name}</h3>
+            <h3 className="title-hero mt-5 tracking-[0.04em]">{oros.name[lang]}</h3>
             <p className="mt-3 max-w-md">{projects.oros}</p>
             <Link href={orosHref} className="button-gold mt-7 max-sm:w-full">
               {projects.explore} <Arrow />
@@ -78,7 +78,7 @@ export default async function HomeV2Page({ params }: PageProps<"/[lang]/home-v2"
       </section>
 
       <FactsStrip items={dict.facts.items.slice(0, 6)} eyebrow={dict.facts.eyebrow} image={renders.balcony} />
-      <FloorExplorer text={dict.explorer} />
+      <FloorExplorer text={dict.explorer} message={dict.whatsapp.floor} />
       <DiaryStrip text={dict.diary} lang={lang} link={{ href: site.instagram, label: dict.footer.follow }} />
       <Visit text={dict.visit} book={book} />
     </>

@@ -43,7 +43,8 @@ export default async function StoryPage({ params }: PageProps<"/[lang]/story">) 
         }
         label={<p className="eyebrow text-gold">{dict.home.film.brand}</p>}
         title={story.eyebrow}
-        text={story.title}
+        subtitle={story.title}
+        text={story.intro}
       />
 
       {/* Three dates, each under a gold line. */}
@@ -58,6 +59,15 @@ export default async function StoryPage({ params }: PageProps<"/[lang]/story">) 
           </li>
         ))}
       </ol>
+
+      {/* Our approach: one line of principles and the sentence behind it. */}
+      <section aria-labelledby="approach-title" className="border-t border-gold/25 bg-night text-cream">
+        <div className="wide py-14 lg:py-20">
+          <p className="eyebrow text-gold">{story.approachEyebrow}</p>
+          <h2 id="approach-title" className="title-1 mt-5 max-w-3xl">{story.approachTitle}</h2>
+          <p className="mt-4 max-w-xl text-cream/80 lg:text-lg">{story.approachText}</p>
+        </div>
+      </section>
 
       {/* The five stages of the opening film, edge to edge. */}
       <section aria-labelledby="film-title" className="bg-night pt-18 text-cream lg:pt-25">

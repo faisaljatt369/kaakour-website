@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 
   const dict = await getDictionary(lang);
   return {
-    title: { default: dict.meta.title, template: `%s | ${dict.meta.title}` },
+    title: { default: dict.meta.title, template: `%s | ${dict.meta.brand}` },
     description: dict.meta.description,
   };
 }

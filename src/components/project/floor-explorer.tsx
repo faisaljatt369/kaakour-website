@@ -4,11 +4,15 @@ import Image from "next/image";
 import { useState } from "react";
 
 import { Arrow } from "@/components/arrow";
-import { site } from "@/config/site";
+import { site, whatsappHref } from "@/config/site";
 import { renders } from "@/content/images";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 
-type FloorExplorerProps = { text: Dictionary["explorer"] };
+type FloorExplorerProps = {
+  text: Dictionary["explorer"];
+  // The WhatsApp message for the chosen floor; "{floor}" is replaced with its name.
+  message: string;
+};
 
 // Outlines traced on Kostya's front view (front-day.jpg and front-night.jpg share one camera), in
 // its pixels scaled to 1600 x 894. Redraw them if the image changes, and check the floor count
@@ -20,7 +24,7 @@ const FLOORS = [
   { level: 1, points: "440,562 555,566 700,563 905,563 960,567 1065,566 1178,566 1178,615 1105,665 1065,686 960,692 905,706 700,706 555,696 510,686 510,640" },
 ];
 
-export function FloorExplorer({ text }: FloorExplorerProps) {
+export function FloorExplorer({ text, message }: FloorExplorerProps) {
   const [selected, setSelected] = useState(3);
   const [hovered, setHovered] = useState<number | null>(null);
   const [night, setNight] = useState(true);
@@ -78,16 +82,19 @@ export function FloorExplorer({ text }: FloorExplorerProps) {
                 onClick={() => setSelected(floor.level)}
                 className={`floor-row ${shown === floor.level ? "is-on" : ""}`}
               >
-                <span>
-                  {text.floor} {floor.level}
-                </span>
+                <span>{text.floors[floor.level - 1]}</span>
                 <Arrow />
               </button>
             </li>
           ))}
         </ul>
-        <a href={site.phones[0].href} className="button-ink mt-8 self-start" aria-live="polite">
-          {text.ask} {selected}
+        {/* Availability is never shown on the site until approved: the sales team answers on WhatsApp. */}
+        <a
+          href={whatsappHref(site.phones[0].whatsapp, message.replace("{floor}", text.floors[selected - 1]))}
+          className="button-ink mt-8 self-start"
+          aria-live="polite"
+        >
+          {text.ask}: {text.floors[selected - 1]}
         </a>
         <p className="mt-5 text-sm text-soft">{text.note}</p>
       </div>

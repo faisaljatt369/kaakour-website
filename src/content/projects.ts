@@ -1,7 +1,7 @@
 // Stand-in for the projects table until the database exists. Facts come from the OROS sales flyer.
 export type Project = {
   slug: string;
-  name: string;
+  name: { en: string; ar: string };
   location: { en: string; ar: string };
   status: "current" | "upcoming" | "completed";
 };
@@ -9,7 +9,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "oros",
-    name: "OROS",
+    name: { en: "OROS", ar: "أوروس" },
     location: { en: "Baassir, Chouf", ar: "بعاصير، الشوف" },
     status: "current",
   },

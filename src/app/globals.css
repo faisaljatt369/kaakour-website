@@ -675,6 +675,10 @@ html:has(dialog[open]) {
     animation-delay: 0.51s;
   }
 
+  .page-open > :nth-child(5) {
+    animation-delay: 0.63s;
+  }
+
   .page-open-bar {
     animation: rise 1s cubic-bezier(0.2, 0.7, 0.1, 1) 0.6s both;
   }
@@ -684,4 +688,13 @@ html:has(dialog[open]) {
   from {
     transform: scale(1.08);
   }
+}
+
+/* The WhatsApp button in the phone bar: a <details> whose list of numbers opens above it. */
+.whatsapp-menu > summary {
+  list-style: none;
+}
+
+.whatsapp-menu > summary::-webkit-details-marker {
+  display: none;
 }

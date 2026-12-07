@@ -19,11 +19,16 @@ export function Visit({ text, book }: VisitProps) {
         {site.phones.map((phone) => (
           // Phone numbers always read left to right, also on the Arabic site.
           <a key={phone.href} href={phone.href} dir="ltr" className="font-serif text-3xl transition-colors hover:text-gold lg:text-[1.875rem]">
-            {phone.display}
+            {/* The display face draws "+" as a hairline; the body face keeps it readable. */}
+            <span className="font-sans font-light">+</span>
+            {phone.display.slice(1)}
           </a>
         ))}
       </div>
-      <Link href={book.href} className="button-gold mt-8 max-sm:w-full">{book.label}</Link>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <Link href={book.href} className="button-gold max-sm:w-full">{book.label}</Link>
+        <a href={site.map} className="button-ghost max-sm:w-full">{text.directions}</a>
+      </div>
     </Band>
   );
 }

@@ -9,8 +9,10 @@ import { DiaryStrip } from "@/components/home/diary-strip";
 import { PageHero } from "@/components/page-hero";
 import { FactsStrip } from "@/components/project/facts-strip";
 import { FloorExplorer } from "@/components/project/floor-explorer";
+import { PaymentPlan } from "@/components/project/payment-plan";
 import { Gallery } from "@/components/project/gallery";
 import { Visit } from "@/components/visit";
+import { site, whatsappHref } from "@/config/site";
 import { findProject, projects } from "@/content/projects";
 import { renders } from "@/content/images";
 import { hasLocale } from "@/i18n/config";
@@ -23,10 +25,13 @@ export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }
 
+// Title and description from the website brief; the title is complete, so the brand is not added.
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
+  const { lang, slug } = await params;
   const project = findProject(slug);
-  return project ? { title: project.name } : {};
+  if (!project || !hasLocale(lang)) return {};
+  const { meta } = await getDictionary(lang);
+  return { title: { absolute: meta.orosTitle }, description: meta.orosDescription };
 }
 
 // A project address that was not built ahead of time is resolved on request,
@@ -49,8 +54,9 @@ async function ProjectContent({ params }: Pick<Props, "params">) {
   if (!project) notFound();
 
   const dict = await getDictionary(lang);
-  const fact = (index: number) => dict.facts.items[index].value;
   const book = { href: `/${lang}/contact#book`, label: dict.nav.bookVisit };
+  // Apartment details, prices and availability are given by the sales team on WhatsApp.
+  const details = { href: whatsappHref(site.phones[0].whatsapp, dict.whatsapp.info), label: dict.oros.details };
   const { renders: text } = dict.gallery;
 
   return (
@@ -64,18 +70,20 @@ async function ProjectContent({ params }: Pick<Props, "params">) {
             {project.status === "current" ? dict.developments.underConstruction : dict.developments.eyebrow}
           </p>
         }
-        title={project.name}
-        text={dict.home.projects.oros}
+        title={project.name[lang]}
+        subtitle={dict.oros.tagline}
+        text={dict.oros.text}
         actions={
           <>
-            <Link href={book.href} className="button-gold max-sm:flex-1">{book.label}</Link>
-            <a href="#explorer" className="button-ghost max-sm:hidden">{dict.explorer.title}</a>
+            <a href={details.href} className="button-gold max-sm:flex-1">{details.label}</a>
+            <Link href={book.href} className="button-ghost max-sm:hidden">{book.label}</Link>
           </>
         }
-        bar={[fact(0), fact(1), fact(3)]}
+        bar={dict.oros.bar}
       />
       <FactsStrip items={dict.facts.items.slice(0, 6)} eyebrow={dict.facts.eyebrow} image={renders.balcony} />
-      <FloorExplorer text={dict.explorer} />
+      <PaymentPlan text={dict.payment} request={details} />
+      <FloorExplorer text={dict.explorer} message={dict.whatsapp.floor} />
       <Gallery
         eyebrow={dict.gallery.label}
         title={dict.gallery.title}
@@ -90,7 +98,7 @@ async function ProjectContent({ params }: Pick<Props, "params">) {
           { image: renders.sunset, ...text.sunset, position: "object-[30%_center]" },
         ]}
       />
-      <DiaryStrip text={dict.diary} lang={lang} />
+      <DiaryStrip text={dict.diary} lang={lang} link={{ href: site.instagram, label: dict.footer.follow }} />
       <Faq text={dict.faq} />
       <Visit text={dict.visit} book={book} />
     </>

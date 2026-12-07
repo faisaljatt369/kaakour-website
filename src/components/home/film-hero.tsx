@@ -166,7 +166,7 @@ export function FilmHero({ text, place, explore, story }: FilmHeroProps) {
       {/* The stage of the film on screen, beside the buttons on wide screens. A new key replays the rise. */}
       <p className="hero-stage label absolute end-(--gutter) bottom-19 flex items-baseline gap-3 pb-16 text-cream/70 max-lg:hidden" aria-hidden="true">
         <bdi dir="ltr" className="text-gold">{String(stage + 1).padStart(2, "0")} / {String(LAST).padStart(2, "0")}</bdi>
-        <span key={stage} className="stage-name inline-block w-24 text-cream">{text.stages[stage].name}</span>
+        <span key={stage} className="stage-name inline-block min-w-40 whitespace-nowrap text-cream">{text.stages[stage].name}</span>
       </p>
 
       {/* The bar along the bottom, in frosted glass: who, where, what now. */}

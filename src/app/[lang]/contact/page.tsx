@@ -5,7 +5,7 @@ import { ViewTransition } from "react";
 
 import { PageHero } from "@/components/page-hero";
 import { VisitForm } from "@/components/visit-form";
-import { site } from "@/config/site";
+import { site, whatsappHref } from "@/config/site";
 import { visitHours } from "@/config/visits";
 import { images } from "@/content/images";
 import { hasLocale } from "@/i18n/config";
@@ -24,7 +24,6 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
 
   const dict = await getDictionary(lang);
   const { contact } = dict;
-  // "The site and the sea", a real photo from 30 November 2026.
   // The form shows once the database keys and the sales team's visiting hours are both in place.
   const bookingOpen = leadsConfigured() && visitHours.slots.length > 0;
 
@@ -46,7 +45,11 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
               <li key={phone.href}>
                 {/* Phone numbers always read left to right, also on the Arabic site. */}
                 <a href={phone.href} className="flex min-h-19 items-center justify-between border-b border-gold/28 transition-colors hover:text-gold">
-                  <span dir="ltr" className="font-serif text-3xl lg:text-4xl">{phone.display}</span>
+                  <span dir="ltr" className="font-serif text-3xl lg:text-4xl">
+                    {/* The display face draws "+" as a hairline; the body face keeps it readable. */}
+                    <span className="font-sans font-light">+</span>
+                    {phone.display.slice(1)}
+                  </span>
                   <span className="label text-gold">{dict.nav.call}</span>
                 </a>
               </li>
@@ -66,21 +69,28 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
         </div>
 
         <div id="book" className="scroll-mt-22 flex flex-col justify-center bg-stone px-6 py-14 text-ink lg:px-18 lg:py-18">
-          <p className="eyebrow">{dict.nav.bookVisit}</p>
+          <p className="eyebrow">{dict.visit.eyebrow}</p>
           <h2 className="title-1 mt-5">{contact.title}</h2>
           {bookingOpen ? (
             <VisitForm text={dict.visitForm} lang={lang} phones={site.phones} />
           ) : (
-            // Booking by phone until the form has somewhere to send its requests.
+            // Booking on WhatsApp until the form has somewhere to send its requests (website brief).
             <>
               <p className="mt-4 max-w-md text-soft">{contact.bookText}</p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <ul className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 {site.phones.map((phone, index) => (
-                  <a key={phone.href} href={phone.href} dir="ltr" className={`${index === 0 ? "button-gold" : "button-ink"} max-sm:flex-1`}>
-                    {phone.display}
-                  </a>
+                  <li key={phone.href}>
+                    <a
+                      href={whatsappHref(phone.whatsapp, dict.whatsapp.visit)}
+                      className={`${index === 0 ? "button-gold" : "button-ink"} w-full gap-3`}
+                    >
+                      {contact.whatsappWith}
+                      <bdi dir="ltr">{phone.display}</bdi>
+                    </a>
+                  </li>
                 ))}
-              </div>
+              </ul>
+              <a href={site.map} className="mt-6 self-start underline underline-offset-4 transition-colors hover:text-gold-dark">{contact.map}</a>
             </>
           )}
         </div>

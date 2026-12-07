@@ -22,7 +22,7 @@ export function SiteFooter({ lang, dict }: SiteFooterProps) {
   const oros = `${base}/developments/oros`;
 
   return (
-    <footer className="bg-night text-cream max-lg:pb-19">
+    <footer className="bg-night text-cream max-lg:pb-[calc(4.75rem+env(safe-area-inset-bottom))]">
       {/* Invitation */}
       <div className="wide flex flex-col gap-8 border-t border-cream/15 py-14 lg:flex-row lg:items-center lg:justify-between lg:py-20">
         <div className="max-w-xl">
@@ -62,7 +62,7 @@ export function SiteFooter({ lang, dict }: SiteFooterProps) {
             {projects.map((project) => (
               <li key={project.slug}>
                 <Link href={`${base}/developments/${project.slug}`} className={`${linkClass} gap-2`}>
-                  {project.name}
+                  {project.name[lang]}
                   {project.status === "current" ? (
                     <span className="size-1.5 rounded-full bg-reserved" aria-hidden="true" />
                   ) : null}
@@ -93,7 +93,7 @@ export function SiteFooter({ lang, dict }: SiteFooterProps) {
             {site.phones.map((phone) => (
               <li key={phone.href}>
                 {/* Phone numbers always read left to right, also on the Arabic site. */}
-                <a href={phone.href} dir="ltr" className="title-3 inline-flex min-h-11 items-center transition-colors hover:text-gold">{phone.display}</a>
+                <a href={phone.href} dir="ltr" className="title-3 inline-flex min-h-11 items-center transition-colors hover:text-gold"><span className="font-sans font-light">+</span>{phone.display.slice(1)}</a>
               </li>
             ))}
           </ul>
