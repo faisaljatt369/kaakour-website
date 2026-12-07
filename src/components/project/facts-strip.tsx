@@ -9,15 +9,15 @@ type FactsStripProps = {
   image?: StaticImageData;
 };
 
-// One line icon per fact, in the order of the facts list: location, homes, view, payment,
-// parking, access. A seventh fact gets no icon.
+// One line icon per fact, in the order of the facts list: location, homes, apartment plan, view,
+// payment, parking. A seventh fact gets no icon.
 const ICONS: ReactNode[] = [
   <g key="location"><path d="M12 21s-6-5.3-6-10a6 6 0 1112 0c0 4.7-6 10-6 10z" /><circle cx="12" cy="11" r="2" /></g>,
   <g key="homes"><path d="M4 11l8-7 8 7v9H4z" /><path d="M10 20v-6h4v6" /></g>,
+  <g key="plan"><rect x="4" y="4" width="16" height="16" /><path d="M4 12h7M11 4v10M14 12h6M14 12v8" /></g>,
   <g key="view"><path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0" /></g>,
   <g key="payment"><rect x="4" y="5" width="16" height="15" /><path d="M4 10h16M8 3v4M16 3v4" /></g>,
   <g key="parking"><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M10 16V8h3a2.5 2.5 0 010 5h-3" /></g>,
-  <g key="access"><rect x="5" y="3" width="14" height="18" /><path d="M9 9l3-3 3 3M9 15l3 3 3-3" /></g>,
 ];
 
 export function FactsStrip({ items, eyebrow, image }: FactsStripProps) {

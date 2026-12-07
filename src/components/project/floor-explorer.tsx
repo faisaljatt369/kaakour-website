@@ -82,7 +82,10 @@ export function FloorExplorer({ text, message }: FloorExplorerProps) {
                 onClick={() => setSelected(floor.level)}
                 className={`floor-row ${shown === floor.level ? "is-on" : ""}`}
               >
-                <span>{text.floors[floor.level - 1]}</span>
+                <span>
+                  {text.floors[floor.level - 1]}
+                  <span className="ms-3 text-sm text-soft">{text.perFloor}</span>
+                </span>
                 <Arrow />
               </button>
             </li>

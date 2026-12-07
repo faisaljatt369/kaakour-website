@@ -117,6 +117,7 @@ export const en = {
     time: "Time of day",
     choose: "Choose a floor",
     floors: ["Floor 1", "Floor 2", "Floor 3", "Floor 4"],
+    perFloor: "3 apartments",
     ask: "Request availability",
     note: "Artist's impression. Floor outlines are indicative; apartments, plans and availability are confirmed by our sales team.",
   },
@@ -146,14 +147,15 @@ export const en = {
   },
   facts: {
     eyebrow: "OROS at a glance",
-    // Apartment count and bedrooms wait for the approved plans (Faisal, 8 Dec).
+    // Units confirmed by Muhammad on 8 Dec: 4 residential floors, 3 apartments each, 112.5 m²,
+    // 2 bedrooms and 2 bathrooms. The order matches the icons in facts-strip.tsx.
     items: [
       { label: "Location", value: "Baassir, Chouf, Lebanon" },
-      { label: "Apartment size", value: "112.5 m²" },
+      { label: "Homes", value: "12 apartments, 3 on each of 4 floors" },
+      { label: "Apartments", value: "112.5 m², 2 bedrooms, 2 bathrooms" },
       { label: "View", value: "Mediterranean Sea" },
       { label: "Payment", value: "30% down payment, monthly or quarterly installments up to 3 years" },
-      { label: "Parking", value: "Underground" },
-      { label: "Access", value: "Elevator" },
+      { label: "Parking and access", value: "Underground parking and elevator" },
       { label: "Status", value: "Under construction" },
     ],
   },
@@ -163,7 +165,7 @@ export const en = {
     tagline: "A new perspective on coastal living.",
     text: "Discover thoughtfully designed residential apartments in Baassir, Chouf, with Mediterranean sea views and flexible payment plans.",
     details: "Request apartment details",
-    bar: ["Baassir, Chouf, Lebanon", "112.5 m² apartments", "30% down payment, up to 3 years"],
+    bar: ["Baassir, Chouf, Lebanon", "12 two-bedroom apartments", "112.5 m², 30% down payment"],
   },
   visit: {
     imageAlt: "The view over the hillside to the sea from the OROS site",
@@ -178,7 +180,7 @@ export const en = {
     heading: "Frequently asked questions",
     items: [
       { q: "Where is OROS?", a: "In Baassir, Chouf, Lebanon. Use the directions link for the exact location." },
-      { q: "What apartments are available?", a: "OROS features 112.5 m² apartments. Contact us for current availability and approved layouts." },
+      { q: "What apartments are available?", a: "OROS has 12 apartments on 4 residential floors, 3 on each floor. Each is 112.5 m² with 2 bedrooms and 2 bathrooms. Contact us for current availability." },
       { q: "Can I pay in installments?", a: "Yes. A 30% down payment with monthly or quarterly installments over up to three years, subject to agreed terms." },
       { q: "Is there parking and an elevator?", a: "The project includes underground parking and elevator access." },
       { q: "What is the current construction status?", a: "OROS is under construction. Follow our construction diary for updates." },
