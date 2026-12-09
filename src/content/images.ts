@@ -1,13 +1,11 @@
 // Imported rather than addressed by URL, so each one gets its size and a blurred preview at build time.
-import rBalcony from "../assets/kostya/balcony.jpg";
-import rDetail from "../assets/kostya/balcony-detail.jpg";
-import rEntrance from "../assets/kostya/entrance-dusk.jpg";
+import rBackDay from "../assets/kostya/back-day.jpg";
+import rBackDusk from "../assets/kostya/back-dusk.jpg";
+import rBalconies from "../assets/kostya/balconies.jpg";
 import rFrontDay from "../assets/kostya/front-day.jpg";
-import rFrontNight from "../assets/kostya/front-night.jpg";
-import rSunset from "../assets/kostya/sea-sunset.jpg";
-import rView from "../assets/kostya/sea-view.jpg";
-import rSideDay from "../assets/kostya/side-day.jpg";
-import rSideNight from "../assets/kostya/side-night.jpg";
+import rFrontDusk from "../assets/kostya/front-dusk.jpg";
+import rParking from "../assets/kostya/parking.jpg";
+import rView from "../assets/kostya/view.jpg";
 import droneSite from "../assets/site/drone-site.jpg";
 import droneWalls from "../assets/site/drone-walls.jpg";
 import site0588 from "../assets/site/site-0588.jpg";
@@ -21,18 +19,17 @@ import wideView from "../assets/site/wide-view.jpg";
 // droneSite: the site, the Baassir water tower and the sea from the drone (11 Nov 2026), on Contact.
 export const images = { wideBuild, wideView, droneSite };
 
-// OROS renders by Kostya (2 Dec 2026), artist's impressions. Day and night pairs share one camera,
-// so the floor outlines fit both.
+// OROS renders by Kostya (4 to 8 Dec 2026, his Drive folder), artist's impressions of the building as
+// Muhammad described it. Each day and dusk pair shares one camera, so the floor outlines on the back
+// view fit both. "back" faces the hillside and the balconies; "front" has the entrance and the sign.
 export const renders = {
+  backDay: rBackDay,
+  backDusk: rBackDusk,
   frontDay: rFrontDay,
-  frontNight: rFrontNight,
-  sideDay: rSideDay,
-  sideNight: rSideNight,
-  sunset: rSunset,
+  frontDusk: rFrontDusk,
+  balconies: rBalconies,
+  parking: rParking,
   view: rView,
-  balcony: rBalcony,
-  entrance: rEntrance,
-  detail: rDetail,
 };
 
 // Real photos of the OROS site: only the three Kaakour posted on Instagram (Dec 2026), so the site shows

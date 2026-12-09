@@ -64,7 +64,7 @@ async function ProjectContent({ params }: Pick<Props, "params">) {
       <PageHero
         height="full"
         large
-        media={<Image src={renders.sunset} alt={text.sunset.alt} fill preload placeholder="blur" sizes="100vw" className="object-cover object-[34%_center] lg:object-[center_45%]" />}
+        media={<Image src={renders.frontDusk} alt={text.frontDusk.alt} fill preload placeholder="blur" sizes="100vw" className="object-cover object-[45%_center] lg:object-[center_40%]" />}
         label={
           <p className="label inline-flex h-7.5 items-center border border-gold bg-night/50 px-3.5 text-gold">
             {project.status === "current" ? dict.developments.underConstruction : dict.developments.eyebrow}
@@ -81,7 +81,7 @@ async function ProjectContent({ params }: Pick<Props, "params">) {
         }
         bar={dict.oros.bar}
       />
-      <FactsStrip items={dict.facts.items.slice(0, 6)} eyebrow={dict.facts.eyebrow} image={renders.balcony} />
+      <FactsStrip items={dict.facts.items.slice(0, 6)} eyebrow={dict.facts.eyebrow} image={renders.balconies} />
       <PaymentPlan text={dict.payment} request={details} />
       <FloorExplorer text={dict.explorer} message={dict.whatsapp.floor} />
       <Gallery
@@ -89,13 +89,13 @@ async function ProjectContent({ params }: Pick<Props, "params">) {
         title={dict.gallery.title}
         intro={dict.gallery.intro}
         pictures={[
-          { image: renders.sideDay, ...text.sideDay },
-          { image: renders.sideNight, ...text.sideNight },
-          { image: renders.entrance, ...text.entrance },
-          { image: renders.balcony, ...text.balcony },
-          { image: renders.detail, ...text.detail },
+          { image: renders.frontDay, ...text.frontDay },
+          { image: renders.backDay, ...text.backDay },
+          { image: renders.frontDusk, ...text.frontDusk },
+          { image: renders.balconies, ...text.balconies },
+          { image: renders.parking, ...text.parking },
           { image: renders.view, ...text.view },
-          { image: renders.sunset, ...text.sunset, position: "object-[30%_center]" },
+          { image: renders.backDusk, ...text.backDusk },
         ]}
       />
       <DiaryStrip text={dict.diary} lang={lang} link={{ href: site.instagram, label: dict.footer.follow }} />

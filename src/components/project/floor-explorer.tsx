@@ -14,14 +14,15 @@ type FloorExplorerProps = {
   message: string;
 };
 
-// Outlines traced on Kostya's front view (front-day.jpg and front-night.jpg share one camera), in
-// its pixels scaled to 1600 x 894. Redraw them if the image changes, and check the floor count
-// against the architect's drawings before launch.
+// Outlines traced on Kostya's back view (back-day.jpg and back-dusk.jpg share one camera), in its
+// pixels scaled to 1600 x 894: four residential floors between the balcony slabs, the front face to
+// the corner at x 890 and the side face to x 1047. Traced by eye on 9 Dec; redraw them if the image
+// changes.
 const FLOORS = [
-  { level: 4, points: "440,205 555,198 700,180 905,175 960,195 1065,195 1178,215 1178,335 1065,322 960,322 905,302 700,302 555,320 440,330" },
-  { level: 3, points: "440,330 555,320 700,302 905,302 960,322 1065,322 1178,335 1178,452 1065,442 960,442 905,430 700,430 555,442 440,447" },
-  { level: 2, points: "440,447 555,442 700,430 905,430 960,442 1065,442 1178,452 1178,566 1065,566 960,567 905,563 700,563 555,566 440,562" },
-  { level: 1, points: "440,562 555,566 700,563 905,563 960,567 1065,566 1178,566 1178,615 1105,665 1065,686 960,692 905,706 700,706 555,696 510,686 510,640" },
+  { level: 4, points: "505,262 890,258 1047,265 1047,365 890,368 505,360" },
+  { level: 3, points: "505,360 890,368 1047,365 1047,466 890,478 505,462" },
+  { level: 2, points: "505,462 890,478 1047,466 1047,570 890,595 505,565" },
+  { level: 1, points: "505,565 890,595 1047,570 1047,668 890,710 505,665" },
 ];
 
 export function FloorExplorer({ text, message }: FloorExplorerProps) {
@@ -33,9 +34,9 @@ export function FloorExplorer({ text, message }: FloorExplorerProps) {
   return (
     <section id="explorer" aria-labelledby="explorer-title" className="grid bg-night lg:grid-cols-[1.6fr_1fr]">
       <div className="wipe relative aspect-1800/1005 overflow-hidden text-cream lg:aspect-auto lg:min-h-[44rem]">
-        <Image src={renders.frontDay} alt={text.imageAlt} fill placeholder="blur" sizes="(min-width: 64rem) 63vw, 100vw" className="object-cover" />
-        {/* Night sits on top and fades in, so the switch is instant and the outlines stay in place. */}
-        <Image src={renders.frontNight} alt="" fill sizes="(min-width: 64rem) 63vw, 100vw" className={`object-cover transition-opacity duration-700 ${night ? "opacity-100" : "opacity-0"}`} />
+        <Image src={renders.backDay} alt={text.imageAlt} fill placeholder="blur" sizes="(min-width: 64rem) 63vw, 100vw" className="object-cover" />
+        {/* Dusk sits on top and fades in, so the switch is instant and the outlines stay in place. */}
+        <Image src={renders.backDusk} alt="" fill sizes="(min-width: 64rem) 63vw, 100vw" className={`object-cover transition-opacity duration-700 ${night ? "opacity-100" : "opacity-0"}`} />
         {/* "slice" crops the outlines exactly the way object-cover crops the picture. */}
         <svg viewBox="0 0 1600 894" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full" aria-hidden="true">
           {/* The list beside the image does the same for keyboard and screen reader users. */}
