@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
+import { siteUrl } from "@/config/site";
 import { defaultLocale, hasLocale } from "@/i18n/config";
 import type { Locale } from "@/i18n/config";
 
@@ -11,8 +12,19 @@ const pickLocale = (request: NextRequest): Locale => {
   return first.startsWith("ar") ? "ar" : defaultLocale;
 };
 
+// The one address search engines should use, e.g. kaakourdevelopment.com (from NEXT_PUBLIC_SITE_URL).
+const mainHost = new URL(siteUrl).host;
+
 export function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl;
+  const { pathname, search } = request.nextUrl;
+
+  // www.<main address> moves permanently to the main address, so Google sees one site, not two.
+  // Only active once NEXT_PUBLIC_SITE_URL names the real domain.
+  const host = request.headers.get("host") ?? "";
+  if (host === `www.${mainHost}`) {
+    return NextResponse.redirect(`${siteUrl}${pathname}${search}`, 301);
+  }
+
   const firstSegment = pathname.split("/")[1] ?? "";
 
   if (hasLocale(firstSegment)) return;
