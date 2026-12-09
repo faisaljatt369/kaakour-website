@@ -18,10 +18,11 @@ const mainHost = new URL(siteUrl).host;
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
-  // www.<main address> moves permanently to the main address, so Google sees one site, not two.
-  // Only active once NEXT_PUBLIC_SITE_URL names the real domain.
+  // The other version of the domain (with or without www) moves permanently to the main address, so
+  // Google sees one site, not two. Only active once NEXT_PUBLIC_SITE_URL names the real domain.
   const host = request.headers.get("host") ?? "";
-  if (host === `www.${mainHost}`) {
+  const bareHost = mainHost.replace(/^www\./, "");
+  if (host !== mainHost && (host === bareHost || host === `www.${bareHost}`)) {
     return NextResponse.redirect(`${siteUrl}${pathname}${search}`, 301);
   }
 
