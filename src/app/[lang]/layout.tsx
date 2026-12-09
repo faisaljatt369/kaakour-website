@@ -8,6 +8,7 @@ import { Parallax } from "@/components/parallax";
 import { RevealOnScroll } from "@/components/reveal-on-scroll";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { indexable, siteUrl } from "@/config/site";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { directionOf, hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -53,8 +54,12 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 
   const dict = await getDictionary(lang);
   return {
+    // Shared-link pictures and canonical addresses are written relative to the site's own address.
+    metadataBase: new URL(`${siteUrl}/`),
     title: { default: dict.meta.title, template: `%s | ${dict.meta.brand}` },
     description: dict.meta.description,
+    // Previews stay out of search results until launch (website brief); see `indexable`.
+    robots: indexable ? undefined : { index: false, follow: false },
   };
 }
 

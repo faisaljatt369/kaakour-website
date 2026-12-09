@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
   cacheComponents: !pages,
   partialPrefetching: !pages,
   ...(pages ? { output: "export" as const, basePath, trailingSlash: true } : {}),
+  // The static preview only builds .tsx route files: robots.ts, sitemap.ts and the catch-all
+  // [...missing]/page.ts need a server and are left out there (the preview stays out of search, and
+  // GitHub shows its own page for a missing address). The real host builds all of them.
+  ...(pages ? { pageExtensions: ["tsx"] } : {}),
   env: {
     // Read by the few places that write a file address by hand (the film and the drone loops).
     NEXT_PUBLIC_BASE_PATH: basePath,

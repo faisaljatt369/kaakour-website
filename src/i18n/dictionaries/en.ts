@@ -8,6 +8,13 @@ export const en = {
     orosTitle: "OROS | Residential Apartments in Baassir, Chouf",
     orosDescription:
       "Explore 112.5 m² residential apartments, sea views and flexible payment plans at OROS in Baassir.",
+    storyDescription:
+      "Kaakour Construction has built in Lebanon since 1999. Read the story, approach and opening film of Kaakour Development.",
+    contactDescription:
+      "Call or message Kaakour Development on WhatsApp, get directions to OROS in Baassir, Chouf, and arrange a guided site visit.",
+    // Descriptions of the pictures shown when a page is shared.
+    homeImageAlt: "The Kaakour mark built as a landmark in stone and glass at dusk",
+    storyImageAlt: "The Kaakour mark rising in steel, from the opening film",
   },
   brand: {
     logoLabel: "Kaakour Development, home",
@@ -26,6 +33,7 @@ export const en = {
     menuLabel: "Site menu",
     home: "Home",
     skipToContent: "Skip to content",
+    breadcrumb: "Breadcrumb",
   },
   // Messages that open in WhatsApp; the visitor can change them before sending.
   whatsapp: {

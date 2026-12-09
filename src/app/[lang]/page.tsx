@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -5,21 +6,30 @@ import { ViewTransition } from "react";
 
 import { Arrow } from "@/components/arrow";
 import { Band } from "@/components/band";
+import { JsonLd } from "@/components/json-ld";
 import { CountUp } from "@/components/count-up";
 import { DiaryStrip } from "@/components/home/diary-strip";
 import { FilmHero } from "@/components/home/film-hero";
 import { FactsStrip } from "@/components/project/facts-strip";
 import { FloorExplorer } from "@/components/project/floor-explorer";
 import { Visit } from "@/components/visit";
-import { site } from "@/config/site";
+import { pagePath, site, siteUrl } from "@/config/site";
 import { images, renders } from "@/content/images";
 import { findProject } from "@/content/projects";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { filmStill } from "@/lib/film";
+import { pageMetadata } from "@/lib/seo";
 
 // The steel stage of the opening film, behind "who we are".
 const STEEL_STAGE = 3;
+
+export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!hasLocale(lang)) return {};
+  const { meta } = await getDictionary(lang);
+  return pageMetadata({ lang, path: "", title: meta.title, description: meta.description, image: "/og/home.jpg", imageAlt: meta.homeImageAlt });
+}
 
 // Direction A, "Chapters": every section is a full-width scene with its text on the picture. The
 // opening film plays by itself (Faisal chose this again on 5 Dec); the version where the scroll moves
@@ -38,6 +48,22 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
 
   return (
     <ViewTransition enter="page-enter" exit="page-exit">
+      {/* The company, for search engines and AI answers. Facts from the website brief only. */}
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "Kaakour Development",
+          alternateName: "قعقور للتطوير",
+          url: `${siteUrl}${pagePath(lang)}`,
+          logo: `${siteUrl}/icon.svg`,
+          foundingDate: "2026",
+          description: dict.meta.description,
+          telephone: site.phones.map((phone) => phone.href.replace("tel:", "")),
+          address: { "@type": "PostalAddress", addressLocality: "Baassir", addressRegion: "Chouf", addressCountry: "LB" },
+          sameAs: [site.instagram],
+        }}
+      />
       <FilmHero
         text={film}
         place={oros.location[lang]}

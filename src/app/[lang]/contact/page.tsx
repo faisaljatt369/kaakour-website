@@ -11,11 +11,20 @@ import { images } from "@/content/images";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { leadsConfigured } from "@/lib/leads";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  return { title: (await getDictionary(lang)).nav.contact };
+  const { meta, nav, contact } = await getDictionary(lang);
+  return pageMetadata({
+    lang,
+    path: "/contact",
+    title: `${nav.contact} | ${meta.brand}`,
+    description: meta.contactDescription,
+    image: "/og/contact.jpg",
+    imageAlt: contact.siteAlt,
+  });
 }
 
 export default async function ContactPage({ params }: PageProps<"/[lang]/contact">) {

@@ -12,11 +12,20 @@ import { renders, team } from "@/content/images";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { filmStill } from "@/lib/film";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/story">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  return { title: (await getDictionary(lang)).story.eyebrow };
+  const { meta, story } = await getDictionary(lang);
+  return pageMetadata({
+    lang,
+    path: "/story",
+    title: `${story.eyebrow} | ${meta.brand}`,
+    description: meta.storyDescription,
+    image: "/og/story.jpg",
+    imageAlt: meta.storyImageAlt,
+  });
 }
 
 // The steel stage of the opening film opens the page.
