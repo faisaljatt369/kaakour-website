@@ -46,8 +46,8 @@ function Words({ line, from }: { line: string; from: number }) {
 }
 
 // The film repeats for as long as the hero is on screen, with a short fade through night between
-// the finished logo and the blueprint. It pauses while the visitor is further down the page, so the
-// rest of the site stays smooth and phones save battery, and carries on when they scroll back.
+// the finished logo and the blueprint. While the visitor is further down the page it is unloaded, so the
+// rest of the site stays smooth, phones save battery and data, and it carries on when they scroll back.
 export function FilmHero({ text, place, explore, story }: FilmHeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -66,17 +66,40 @@ export function FilmHero({ text, place, explore, story }: FilmHeroProps) {
     // Kostya's 9:16 version, which keeps the whole building in frame.
     const portrait = window.matchMedia("(orientation: portrait)").matches;
     const loopFrom = portrait ? LOOP_FROM.upright : LOOP_FROM.wide;
-    video.src = filmVideo(portrait);
+    const src = filmVideo(portrait);
+    video.src = src;
 
     let onScreen = true;
+    let resumeAt = 0;
     // Low-power mode can refuse to play; the first picture stays.
     const play = () => void video.play().catch(() => undefined);
     play();
 
+    // Pausing alone keeps the download going, which on a phone slows the videos further down the page by
+    // several seconds. So off screen the film is unloaded, and on the way back it picks up where it was;
+    // it stays hidden until it plays again, so the first picture underneath does not flash in between.
+    const unload = () => {
+      resumeAt = video.currentTime;
+      video.pause();
+      video.style.opacity = "0";
+      video.removeAttribute("src");
+      video.load();
+    };
+    const reload = () => {
+      if (video.getAttribute("src")) return play();
+      video.src = src;
+      video.currentTime = resumeAt;
+      play();
+    };
+    const onPlaying = () => {
+      video.style.opacity = "";
+    };
+    video.addEventListener("playing", onPlaying);
+
     const observer = new IntersectionObserver(([entry]) => {
       onScreen = entry.isIntersecting;
-      if (onScreen) play();
-      else video.pause();
+      if (onScreen) reload();
+      else unload();
     });
     observer.observe(section);
 
@@ -95,6 +118,7 @@ export function FilmHero({ text, place, explore, story }: FilmHeroProps) {
       observer.disconnect();
       video.removeEventListener("timeupdate", onTime);
       video.removeEventListener("ended", onEnded);
+      video.removeEventListener("playing", onPlaying);
       // Frees the decoder.
       video.pause();
       video.removeAttribute("src");
@@ -123,6 +147,8 @@ export function FilmHero({ text, place, explore, story }: FilmHeroProps) {
           aria-hidden="true"
           tabIndex={-1}
           onTimeUpdate={(event) => {
+            // An unloaded film reports 0; keep the stage it was on.
+            if (!event.currentTarget.getAttribute("src")) return;
             const next = stageAt(event.currentTarget.currentTime, event.currentTarget.duration);
             setStage((current) => (current === next ? current : next));
           }}
