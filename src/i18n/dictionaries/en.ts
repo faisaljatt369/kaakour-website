@@ -97,7 +97,7 @@ export const en = {
     },
     projects: {
       title: "Our developments",
-      intro: "Discover our residential developments, beginning with OROS in Baassir, Chouf.",
+      intro: "Discover our residential developments, including OROS in Baassir, Chouf.",
       oros: "A new perspective on coastal living.",
       explore: "Explore OROS",
       // The hero button: it leads to the developments section of the homepage.
@@ -207,7 +207,7 @@ export const en = {
     chapters: [
       { year: "1999", title: "Kaakour Construction", text: "The beginning of our construction journey in Lebanon." },
       { year: "25+", title: "Years of construction experience", text: "Decades of hands-on experience inform our approach to planning, execution and quality." },
-      { year: "2026", title: "Kaakour Development", text: "A new chapter in real estate development, beginning with OROS in Baassir." },
+      { year: "2026", title: "Kaakour Development", text: "A new chapter in real estate development, with OROS now under construction in Baassir." },
     ],
     approachEyebrow: "Our approach",
     approachTitle: "Thoughtful design. Quality execution. Transparent progress.",

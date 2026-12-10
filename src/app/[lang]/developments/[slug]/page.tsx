@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { Faq } from "@/components/faq";
+import { Footage } from "@/components/footage";
 import { JsonLd } from "@/components/json-ld";
 import { DiaryStrip } from "@/components/home/diary-strip";
 import { PageHero } from "@/components/page-hero";
@@ -15,7 +16,7 @@ import { Gallery } from "@/components/project/gallery";
 import { Visit } from "@/components/visit";
 import { pagePath, site, siteUrl, whatsappHref } from "@/config/site";
 import { findProject, projects } from "@/content/projects";
-import { renders } from "@/content/images";
+import { posters, renders } from "@/content/images";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { pageMetadata } from "@/lib/seo";
@@ -114,7 +115,13 @@ async function ProjectContent({ params }: Pick<Props, "params">) {
       <PageHero
         height="full"
         large
-        media={<Image src={renders.frontDusk} alt={text.frontDusk.alt} fill preload placeholder="blur" sizes="100vw" className="object-cover object-[45%_center] lg:object-[center_40%]" />}
+        media={
+          // Kostya's film circling the building, looping behind the title; its first frame shows first.
+          <>
+            <Image src={posters.orbit} alt={text.backDay.alt} fill preload placeholder="blur" sizes="100vw" className="object-cover object-[48%_center]" />
+            <Footage clip="oros-orbit" />
+          </>
+        }
         label={
           <div>
             {/* The breadcrumb, matching the one in the structured data above. */}

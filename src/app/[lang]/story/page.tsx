@@ -6,9 +6,10 @@ import { ViewTransition } from "react";
 
 import { Arrow } from "@/components/arrow";
 import { CountUp } from "@/components/count-up";
+import { Footage } from "@/components/footage";
 import { PageHero } from "@/components/page-hero";
 import { Visit } from "@/components/visit";
-import { renders, team } from "@/content/images";
+import { posters, team } from "@/content/images";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { filmStill } from "@/lib/film";
@@ -125,7 +126,9 @@ export default async function StoryPage({ params }: PageProps<"/[lang]/story">) 
       <div className="h-25 bg-night max-lg:hidden" aria-hidden="true" />
       <section aria-labelledby="oros-title" className="wipe relative h-[36rem] overflow-hidden bg-night text-cream lg:h-160">
         <div className="drift absolute inset-0">
-          <Image src={renders.frontDusk} alt={dict.gallery.renders.frontDusk.alt} fill placeholder="blur" sizes="100vw" className="object-cover object-[34%_center] lg:object-center" />
+          {/* Kostya's film pulling back from the driveway to the whole building, as a loop. */}
+          <Image src={posters.reveal} alt={dict.gallery.renders.backDay.alt} fill placeholder="blur" sizes="100vw" className="object-cover object-[40%_center] lg:object-center" />
+          <Footage clip="oros-reveal" />
         </div>
         <div className="absolute inset-0 bg-[linear-gradient(0deg,rgb(12_14_19/0.95)_0,rgb(12_14_19/0.5)_36%,transparent_62%)] lg:bg-[linear-gradient(90deg,rgb(12_14_19/0.82)_0,rgb(12_14_19/0.45)_38%,transparent_62%)] rtl:lg:bg-[linear-gradient(270deg,rgb(12_14_19/0.82)_0,rgb(12_14_19/0.45)_38%,transparent_62%)]" aria-hidden="true" />
         <div className="wide absolute inset-x-0 bottom-0 pb-8 lg:pb-18">

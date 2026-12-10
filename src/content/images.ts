@@ -5,6 +5,9 @@ import rBalconies from "../assets/kostya/balconies.jpg";
 import rFrontDay from "../assets/kostya/front-day.jpg";
 import rFrontDusk from "../assets/kostya/front-dusk.jpg";
 import rParking from "../assets/kostya/parking.jpg";
+import pDusk from "../assets/kostya/poster-dusk.jpg";
+import pOrbit from "../assets/kostya/poster-orbit.jpg";
+import pReveal from "../assets/kostya/poster-reveal.jpg";
 import rView from "../assets/kostya/view.jpg";
 import droneSite from "../assets/site/drone-site.jpg";
 import droneWalls from "../assets/site/drone-walls.jpg";
@@ -31,6 +34,11 @@ export const renders = {
   parking: rParking,
   view: rView,
 };
+
+// Kostya's OROS videos (9 Dec 2026), as loops in public/footage (oros-orbit, oros-dusk, oros-reveal,
+// each -large and -small). These are their first frames, shown until the video plays and instead of it
+// for visitors who ask for less motion.
+export const posters = { orbit: pOrbit, dusk: pDusk, reveal: pReveal };
 
 // Real photos of the OROS site: only the three Kaakour posted on Instagram (Dec 2026), so the site shows
 // a few strong pictures rather than many, as Muhammad asked. Dates come from the camera.
