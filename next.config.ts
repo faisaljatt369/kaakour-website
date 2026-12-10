@@ -31,7 +31,13 @@ const nextConfig: NextConfig = {
     : {
         async headers() {
           // Frames never change under the same name; when the film is replaced, change the folder name.
-          return [{ source: "/film/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }];
+          return [
+            { source: "/film/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+            // Loops are replaced under the same name when Kostya sends new cuts, so browsers keep them for
+            // a day and then check again in the background: a return visit starts at once, a new cut shows
+            // within a day.
+            { source: "/footage/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
+          ];
         },
       }),
   experimental: {
