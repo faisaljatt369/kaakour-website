@@ -5,8 +5,11 @@ import rBalconies from "../assets/kostya/balconies.jpg";
 import rFrontDay from "../assets/kostya/front-day.jpg";
 import rFrontDusk from "../assets/kostya/front-dusk.jpg";
 import rParking from "../assets/kostya/parking.jpg";
+import pDuskUpright from "../assets/kostya/poster-dusk-upright.jpg";
 import pDusk from "../assets/kostya/poster-dusk.jpg";
+import pOrbitUpright from "../assets/kostya/poster-orbit-upright.jpg";
 import pOrbit from "../assets/kostya/poster-orbit.jpg";
+import pRevealUpright from "../assets/kostya/poster-reveal-upright.jpg";
 import pReveal from "../assets/kostya/poster-reveal.jpg";
 import rView from "../assets/kostya/view.jpg";
 import droneSite from "../assets/site/drone-site.jpg";
@@ -35,10 +38,14 @@ export const renders = {
   view: rView,
 };
 
-// Kostya's OROS videos (9 Dec 2026), as loops in public/footage (oros-orbit, oros-dusk, oros-reveal,
-// each -large and -small). These are their first frames, shown until the video plays and instead of it
-// for visitors who ask for less motion.
-export const posters = { orbit: pOrbit, dusk: pDusk, reveal: pReveal };
+// Kostya's OROS videos (9 and 12 Dec 2026), as loops in public/footage (oros-orbit, oros-dusk,
+// oros-reveal): -large from his 16:9 versions, -small from his 9:16 ones. These are their first frames,
+// shown until the video plays and instead of it for visitors who ask for less motion.
+export const posters = {
+  orbit: { wide: pOrbit, upright: pOrbitUpright },
+  dusk: { wide: pDusk, upright: pDuskUpright },
+  reveal: { wide: pReveal, upright: pRevealUpright },
+};
 
 // Real photos of the OROS site: only the three Kaakour posted on Instagram (Dec 2026), so the site shows
 // a few strong pictures rather than many, as Muhammad asked. Dates come from the camera.

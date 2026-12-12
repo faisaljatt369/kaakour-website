@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
@@ -10,6 +9,7 @@ import { JsonLd } from "@/components/json-ld";
 import { CountUp } from "@/components/count-up";
 import { DiaryStrip } from "@/components/home/diary-strip";
 import { FilmHero } from "@/components/home/film-hero";
+import { ClipPoster } from "@/components/clip-poster";
 import { Footage } from "@/components/footage";
 import { FactsStrip } from "@/components/project/facts-strip";
 import { FloorExplorer } from "@/components/project/floor-explorer";
@@ -123,9 +123,10 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         </div>
         <div className="wipe relative h-[clamp(37.5rem,80svh,45rem)] overflow-hidden">
           <div className="drift absolute inset-0">
-            {/* Kostya's film of the entrance going from day to night, as a loop. */}
-            <Image src={posters.dusk} alt={dict.gallery.renders.frontDay.alt} fill placeholder="blur" sizes="100vw" className="object-cover object-[52%_center] lg:object-center" />
-            <Footage clip="oros-dusk" />
+            {/* Kostya's film of the entrance going from day to night, as a loop. On phones it
+                sits at its lower edge, which lifts the building above the text. */}
+            <ClipPoster poster={posters.dusk} alt={dict.gallery.renders.frontDay.alt} className="max-md:object-bottom" />
+            <Footage clip="oros-dusk" className="max-md:object-bottom" />
           </div>
           <div className="absolute inset-0 bg-[linear-gradient(0deg,rgb(12_14_19/0.95)_0,rgb(12_14_19/0.5)_36%,transparent_62%)] lg:bg-[linear-gradient(90deg,rgb(12_14_19/0.82)_0,rgb(12_14_19/0.45)_38%,transparent_62%)] rtl:lg:bg-[linear-gradient(270deg,rgb(12_14_19/0.82)_0,rgb(12_14_19/0.45)_38%,transparent_62%)]" aria-hidden="true" />
           <div className="wide absolute inset-x-0 bottom-0 pb-8 lg:pb-18">

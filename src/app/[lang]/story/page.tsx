@@ -6,6 +6,7 @@ import { ViewTransition } from "react";
 
 import { Arrow } from "@/components/arrow";
 import { CountUp } from "@/components/count-up";
+import { ClipPoster } from "@/components/clip-poster";
 import { Footage } from "@/components/footage";
 import { PageHero } from "@/components/page-hero";
 import { Visit } from "@/components/visit";
@@ -126,14 +127,15 @@ export default async function StoryPage({ params }: PageProps<"/[lang]/story">) 
       <div className="h-25 bg-night max-lg:hidden" aria-hidden="true" />
       <section aria-labelledby="oros-title" className="wipe relative h-[36rem] overflow-hidden bg-night text-cream lg:h-160">
         <div className="drift absolute inset-0">
-          {/* Kostya's film pulling back from the driveway to the whole building, as a loop. */}
-          <Image src={posters.reveal} alt={dict.gallery.renders.backDay.alt} fill placeholder="blur" sizes="100vw" className="object-cover object-[40%_center] lg:object-center" />
-          <Footage clip="oros-reveal" />
+          {/* Kostya's film pulling back from the driveway to the whole building, as a loop. On
+              phones it sits at its lower edge, which lifts the building above the text. */}
+          <ClipPoster poster={posters.reveal} alt={dict.gallery.renders.backDay.alt} className="max-md:object-bottom" />
+          <Footage clip="oros-reveal" className="max-md:object-bottom" />
         </div>
         <div className="absolute inset-0 bg-[linear-gradient(0deg,rgb(12_14_19/0.95)_0,rgb(12_14_19/0.5)_36%,transparent_62%)] lg:bg-[linear-gradient(90deg,rgb(12_14_19/0.82)_0,rgb(12_14_19/0.45)_38%,transparent_62%)] rtl:lg:bg-[linear-gradient(270deg,rgb(12_14_19/0.82)_0,rgb(12_14_19/0.45)_38%,transparent_62%)]" aria-hidden="true" />
         <div className="wide absolute inset-x-0 bottom-0 pb-8 lg:pb-18">
           <p className="label inline-flex h-7.5 items-center border border-gold bg-night/50 px-3.5 text-gold">{dict.developments.underConstruction}</p>
-          <h2 id="oros-title" className="title-hero mt-5 tracking-[0.04em]">OROS</h2>
+          <h2 id="oros-title" className="title-hero mt-5 tracking-[0.04em]">{dict.oros.name}</h2>
           <p className="mt-3 max-w-md">{dict.home.projects.oros}</p>
           <Link href={orosHref} className="button-gold mt-7 max-sm:w-full">
             {dict.home.projects.explore} <Arrow />

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
 import { Faq } from "@/components/faq";
+import { ClipPoster } from "@/components/clip-poster";
 import { Footage } from "@/components/footage";
 import { JsonLd } from "@/components/json-ld";
 import { DiaryStrip } from "@/components/home/diary-strip";
@@ -118,8 +118,10 @@ async function ProjectContent({ params }: Pick<Props, "params">) {
         media={
           // Kostya's film circling the building, looping behind the title; its first frame shows first.
           <>
-            <Image src={posters.orbit} alt={text.backDay.alt} fill preload placeholder="blur" sizes="100vw" className="object-cover object-[48%_center]" />
+            <ClipPoster poster={posters.orbit} alt={text.backDay.alt} first />
             <Footage clip="oros-orbit" />
+            {/* On phones the text lies across the building, also when the camera is close to pale glass. */}
+            <div className="absolute inset-0 bg-[linear-gradient(0deg,rgb(12_14_19/0.8)_0,rgb(12_14_19/0.6)_52%,transparent_80%)] lg:hidden" aria-hidden="true" />
           </>
         }
         label={
