@@ -126,7 +126,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             {/* Kostya's film of the entrance going from day to night, as a loop. On phones it
                 sits at its lower edge, which lifts the building above the text. */}
             <ClipPoster poster={posters.dusk} alt={dict.gallery.renders.frontDay.alt} className="max-md:object-bottom" />
-            <Footage clip="oros-dusk" className="max-md:object-bottom" />
+            <Footage clip="oros-dusk" className="max-md:object-bottom" ahead />
           </div>
           <div className="absolute inset-0 bg-[linear-gradient(0deg,rgb(12_14_19/0.95)_0,rgb(12_14_19/0.5)_36%,transparent_62%)] lg:bg-[linear-gradient(90deg,rgb(12_14_19/0.82)_0,rgb(12_14_19/0.45)_38%,transparent_62%)] rtl:lg:bg-[linear-gradient(270deg,rgb(12_14_19/0.82)_0,rgb(12_14_19/0.45)_38%,transparent_62%)]" aria-hidden="true" />
           <div className="wide absolute inset-x-0 bottom-0 pb-8 lg:pb-18">
