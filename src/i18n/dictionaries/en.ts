@@ -81,7 +81,7 @@ export const en = {
     statement: {
       eyebrow: "About Kaakour",
       title: "Built on experience. Driven by vision.",
-      text: "Kaakour Development is a Lebanese real estate development company built on the expertise of Kaakour Construction. We combine thoughtful architecture, quality execution and a long-term commitment to creating homes of lasting value.",
+      text: "Rooted in Lebanon and built on the expertise of Kaakour Construction, Kaakour Development brings together refined architecture, exceptional craftsmanship and a long-term vision for creating homes of lasting value.",
       stats: [
         { value: "1999", caption: "Kaakour Construction" },
         { value: "25+", caption: "Years of construction experience" },
