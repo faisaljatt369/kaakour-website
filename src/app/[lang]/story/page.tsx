@@ -13,6 +13,7 @@ import { Visit } from "@/components/visit";
 import { posters, team } from "@/content/images";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { coverSize } from "@/lib/cover-size";
 import { filmStill } from "@/lib/film";
 import { pageMetadata } from "@/lib/seo";
 
@@ -117,7 +118,7 @@ export default async function StoryPage({ params }: PageProps<"/[lang]/story">) 
         <div className="grid grid-cols-3 gap-0.5">
           {photos.map(({ photo, alt }) => (
             <div key={photo.src} className="wipe relative h-72 overflow-hidden lg:h-full lg:min-h-130">
-              <Image src={photo} alt={alt} fill placeholder="blur" sizes="(min-width: 64rem) 20vw, 33vw" className="object-cover" />
+              <Image src={photo} alt={alt} fill placeholder="blur" sizes={`(min-width: 64rem) ${coverSize(photo, "20vw", "33rem")}, ${coverSize(photo, "33vw", "18rem")}`} className="object-cover" />
             </div>
           ))}
         </div>

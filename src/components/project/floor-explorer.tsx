@@ -7,6 +7,7 @@ import { Arrow } from "@/components/arrow";
 import { site, whatsappHref } from "@/config/site";
 import { renders } from "@/content/images";
 import type { Dictionary } from "@/i18n/dictionaries/en";
+import { coverSize } from "@/lib/cover-size";
 
 type FloorExplorerProps = {
   text: Dictionary["explorer"];
@@ -25,6 +26,9 @@ const FLOORS = [
   { level: 1, points: "505,565 890,595 1047,570 1047,668 890,710 505,665" },
 ];
 
+// Day and dusk share one shape, so one size fits both.
+const sizes = `(min-width: 64rem) ${coverSize(renders.backDay, "63vw", "44rem")}, 100vw`;
+
 export function FloorExplorer({ text, message }: FloorExplorerProps) {
   const [selected, setSelected] = useState(3);
   const [hovered, setHovered] = useState<number | null>(null);
@@ -34,9 +38,9 @@ export function FloorExplorer({ text, message }: FloorExplorerProps) {
   return (
     <section id="explorer" aria-labelledby="explorer-title" className="grid bg-night lg:grid-cols-[1.6fr_1fr]">
       <div className="wipe relative aspect-1800/1005 overflow-hidden text-cream lg:aspect-auto lg:min-h-[44rem]">
-        <Image src={renders.backDay} alt={text.imageAlt} fill placeholder="blur" sizes="(min-width: 64rem) 63vw, 100vw" className="object-cover" />
+        <Image src={renders.backDay} alt={text.imageAlt} fill placeholder="blur" sizes={sizes} className="object-cover" />
         {/* Dusk sits on top and fades in, so the switch is instant and the outlines stay in place. */}
-        <Image src={renders.backDusk} alt="" fill sizes="(min-width: 64rem) 63vw, 100vw" className={`object-cover transition-opacity duration-700 ${night ? "opacity-100" : "opacity-0"}`} />
+        <Image src={renders.backDusk} alt="" fill sizes={sizes} className={`object-cover transition-opacity duration-700 ${night ? "opacity-100" : "opacity-0"}`} />
         {/* "slice" crops the outlines exactly the way object-cover crops the picture. */}
         <svg viewBox="0 0 1600 894" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full" aria-hidden="true">
           {/* The list beside the image does the same for keyboard and screen reader users. */}

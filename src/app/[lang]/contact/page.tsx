@@ -10,6 +10,7 @@ import { visitHours } from "@/config/visits";
 import { images } from "@/content/images";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { coverSize, PHONE_SHARE } from "@/lib/cover-size";
 import { leadsConfigured } from "@/lib/leads";
 import { pageMetadata } from "@/lib/seo";
 
@@ -40,7 +41,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
     <ViewTransition enter="page-enter" exit="page-exit">
       <PageHero
         height="short"
-        media={<Image src={images.wideView} alt="" fill preload placeholder="blur" sizes="100vw" className="object-cover object-[center_55%]" />}
+        media={<Image src={images.wideView} alt="" fill preload placeholder="blur" sizes={`(min-width: 64rem) 100vw, ${coverSize(images.wideView, "100vw", "30rem", PHONE_SHARE)}`} className="object-cover object-[center_55%]" />}
         label={<p className="eyebrow text-gold">{dict.home.film.brand}</p>}
         title={dict.nav.contact}
         text={contact.intro}

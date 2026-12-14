@@ -1,6 +1,8 @@
 import Image from "next/image";
 import type { StaticImageData } from "next/image";
 
+import { coverSize, PHONE_SHARE } from "@/lib/cover-size";
+
 type Picture = { image: StaticImageData; alt: string; caption: string; position?: string };
 
 type GalleryProps = {
@@ -35,15 +37,25 @@ export function Gallery({ eyebrow, title, intro, pictures }: GalleryProps) {
         </div>
         <p className="max-w-xs text-sm text-cream/70">{intro}</p>
       </div>
-      {first ? <Tile picture={first} sizes="100vw" className="h-[26rem] lg:h-[41rem]" /> : null}
+      {first ? <Tile picture={first} sizes={`(min-width: 64rem) ${coverSize(first.image, "100vw", "41rem")}, ${coverSize(first.image, "100vw", "26rem", PHONE_SHARE)}`} className="h-[26rem] lg:h-[41rem]" /> : null}
       <div className="mt-0.5 grid gap-0.5 sm:grid-cols-2">
         {pair.map((picture) => (
-          <Tile key={picture.image.src} picture={picture} sizes="(min-width: 40rem) 50vw, 100vw" className="h-[22rem] lg:h-[34rem]" />
+          <Tile
+            key={picture.image.src}
+            picture={picture}
+            sizes={`(min-width: 64rem) ${coverSize(picture.image, "50vw", "34rem")}, (min-width: 40rem) ${coverSize(picture.image, "50vw", "22rem")}, ${coverSize(picture.image, "100vw", "22rem", PHONE_SHARE)}`}
+            className="h-[22rem] lg:h-[34rem]"
+          />
         ))}
       </div>
       <div className="mt-0.5 grid grid-cols-2 gap-0.5 lg:grid-cols-4">
         {row.map((picture) => (
-          <Tile key={picture.image.src} picture={picture} sizes="(min-width: 64rem) 25vw, 50vw" className="h-[16rem] lg:h-[30rem]" />
+          <Tile
+            key={picture.image.src}
+            picture={picture}
+            sizes={`(min-width: 64rem) ${coverSize(picture.image, "25vw", "30rem")}, ${coverSize(picture.image, "50vw", "16rem", PHONE_SHARE)}`}
+            className="h-[16rem] lg:h-[30rem]"
+          />
         ))}
       </div>
     </section>

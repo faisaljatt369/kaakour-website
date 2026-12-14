@@ -2,6 +2,8 @@ import Image from "next/image";
 import type { StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 
+import { coverSize } from "@/lib/cover-size";
+
 import { Footage } from "./footage";
 
 type BandProps = {
@@ -18,13 +20,18 @@ type BandProps = {
 };
 
 const heights = { full: "min-h-svh", tall: "min-h-[86svh]", medium: "min-h-[68svh]" };
+// The same heights for the picture's size; vh because older browsers do not read svh there.
+const pictureHeights = { full: "100vh", tall: "86vh", medium: "68vh" };
 
 // Edge-to-edge picture or footage with a small text on top.
 export function Band({ image, alt, clip, height = "tall", align = "start", position = "object-center", first = false, caption, children }: BandProps) {
+  // On phones a lighter file than elsewhere: these boxes are tall and a clip soon covers the picture.
+  const sizes = `(min-width: 64rem) 100vw, ${coverSize(image, "100vw", pictureHeights[height], 0.55)}`;
+
   return (
     <section className={`relative flex overflow-hidden bg-night text-cream ${heights[height]}`}>
       <div className={`absolute inset-0 ${first ? "" : "drift"}`}>
-        <Image src={image} alt={alt} fill preload={first} placeholder="blur" sizes="100vw" className={`object-cover ${position}`} />
+        <Image src={image} alt={alt} fill preload={first} placeholder="blur" sizes={sizes} className={`object-cover ${position}`} />
         {clip ? <Footage clip={clip} /> : null}
       </div>
       <div

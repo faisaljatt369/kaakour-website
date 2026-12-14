@@ -19,8 +19,8 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_BASE_PATH: basePath,
   },
   images: {
-    // No image source is wider than 2400 px, so larger variants would only cost time.
-    deviceSizes: [640, 828, 1200, 1920],
+    // 2560 is for sharp laptop screens; the renders and wide photos are 2752 to 3200 px wide.
+    deviceSizes: [640, 828, 1200, 1920, 2560],
     minimumCacheTTL: 2678400,
     // Pages has no server to resize images, so the static copy serves them as they are.
     unoptimized: pages,
