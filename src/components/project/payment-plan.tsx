@@ -21,7 +21,7 @@ export function PaymentPlan({ text, request }: PaymentPlanProps) {
           { value: text.down, label: text.downLabel },
           { value: text.term, label: text.termLabel },
         ].map((item) => (
-          <div key={item.label} className="flex flex-col-reverse justify-center gap-3 px-6 py-10 not-first:border-s not-first:border-gold/25 lg:px-14 lg:not-first:border-s-0 lg:not-first:border-t">
+          <div key={item.label} className="flex flex-col-reverse justify-end gap-3 px-6 py-10 not-first:border-s not-first:border-gold/25 lg:justify-center lg:px-14 lg:not-first:border-s-0 lg:not-first:border-t">
             <dt className="max-w-56 text-sm text-cream/75">{item.label}</dt>
             <dd className="font-serif text-[3.5rem] leading-none text-gold lg:text-[4.5rem]">
               <bdi dir="ltr">{item.value}</bdi>
