@@ -90,7 +90,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <dl className="relative mt-12 border-t border-gold/35 bg-night/55 lg:mt-20">
           <div className="wide grid grid-cols-3">
             {statement.stats.map((stat) => (
-              <div key={stat.value} className="flex flex-col-reverse gap-2 py-6 not-first:border-s not-first:border-gold/25 not-first:ps-3 lg:py-9 lg:not-first:ps-10">
+              <div key={stat.value} className="flex flex-col-reverse justify-end gap-2 py-6 not-first:border-s not-first:border-gold/25 not-first:ps-3 lg:py-9 lg:not-first:ps-10">
                 <dt className="text-xs leading-snug text-cream/75 lg:text-sm">{stat.caption}</dt>
                 <dd className="font-serif text-[1.75rem] leading-none text-gold lg:text-[2.5rem]">
                   <bdi dir="ltr"><CountUp value={stat.value} /></bdi>
